@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+  <g clip-path="url(#mark-clip)">
+    <rect width="30" height="30" rx="7" fill="url(#mark-paint-bg)" />
+    <path d="M15 4.77273L25.2273 25.2273H4.77273L15 4.77273Z" fill="white" />
+    <path
+      d="M11.6115 16.2039L18.9203 17.1013L14.4682 23.1493L11.6115 16.2039Z"
+      fill="url(#mark-paint-accent)"
+    />
+    <g filter="url(#mark-filter-stroke)">
+      <path
+        d="M10.8989 15.6542L19.7447 16.7403L14.3585 24.0426L10.8989 15.6542Z"
+        stroke="white"
+        stroke-opacity="0.12"
+        stroke-width="0.6"
+      />
+    </g>
+    <g filter="url(#mark-filter-ellipse)">
+      <ellipse cx="7.5" cy="3" rx="9" ry="7.5" fill="white" fill-opacity="0.08" />
+    </g>
+  </g>
+  <defs>
+    <filter
+      id="mark-filter-stroke"
+      x="9.22582"
+      y="14.0938"
+      width="12.2651"
+      height="11.7551"
+      filterUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB"
+    >
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="0.6" result="effect1_foregroundBlur" />
+    </filter>
+    <filter
+      id="mark-filter-ellipse"
+      x="-10.5"
+      y="-13.5"
+      width="36"
+      height="33"
+      filterUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB"
+    >
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="4.5" result="effect1_foregroundBlur" />
+    </filter>
+    <linearGradient
+      id="mark-paint-bg"
+      x1="15"
+      y1="0"
+      x2="15"
+      y2="30"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#7B6FFF" />
+      <stop offset="0.5" stop-color="var(--accent)" />
+      <stop offset="1" stop-color="#4A3FD9" />
+    </linearGradient>
+    <linearGradient
+      id="mark-paint-accent"
+      x1="15.2659"
+      y1="16.2039"
+      x2="15.2659"
+      y2="23.1493"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#8070FF" />
+      <stop offset="0.5" stop-color="#695FFF" />
+      <stop offset="1" stop-color="#5045E0" />
+    </linearGradient>
+    <clipPath id="mark-clip">
+      <rect width="30" height="30" rx="7" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
