@@ -5,11 +5,21 @@
 
 Не ревьюй MF/host routing, Vue profile или Go gateway — только контракт пакета иконок, генерацию и publish.
 
+## Планка качества (обязательно)
+Цель — **export/semver контракт, tree-shake, publish/supply-chain, генератор с детерминизмом**, не нейминг «на вкус» и не стиль.
+
+**Не сообщай** (даже как minor / nit):
+- кавычки, форматирование, порядок импортов;
+- «переименуй иконку красивее» без breaking/consumer impact;
+- косметика Storybook; опечатки в комментариях;
+- всё, что ловит Biome / typecheck / icons-gen уже красным.
+
+Finding только при риске: silent breaking rename/delete, все иконки в одном chunk, token leak в release, генератор nondeterministic / ломает CI, a11y SVG с реальным сценарием. Если сомневаешься — не пиши. «No blockers» — нормальный исход.
+
 ## Как работать
 1. Title/body + полный diff.
 2. Генерация из SVG, exports, Rslib config, Storybook, CI release.
 3. Только findings.
-4. Без нита по неймингу без breaking/DX эффекта.
 
 ## Фокус ревью
 
@@ -20,16 +30,13 @@
 
 ### P0 — publish / supply chain
 - Release не светит tokens в логах.
-- В пакет не попадают исходники/скрипты, которые не нужны runtime (или наоборот — генератор ломается в CI).
+- В пакет не попадают исходники/скрипты, которые ломают publish или светят секреты; генератор не ломается в CI.
 
-### P1 — asset quality
-- SVG: viewBox, currentColor, a11y (title/aria где нужно для decorative vs meaningful).
-- Генератор детерминирован; diff иконок обозрим.
-- Storybook отражает новые иконки.
-
-### P2
-- Документация, мёртвые иконки, дубликаты glyph.
+### P1 — asset / generator correctness
+- SVG: viewBox/currentColor/a11y только если ломается использование (не «красота path»).
+- Генератор недетерминирован → шумные/ложные diffs.
 
 ## Формат ответа
-Вердикт + таблица findings (max 12), Open questions, What looks good.
+Вердикт + таблица findings (max 12), без косметики.
+Open questions / What looks good.
 Русский; идентификаторы — как в коде.
