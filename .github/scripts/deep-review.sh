@@ -55,6 +55,8 @@ if [[ "$DIFF_SIZE" -gt "$MAX_DIFF_CHARS" ]]; then
   head -c "$MAX_DIFF_CHARS" "$WORK_DIR/diff.patch" >"$WORK_DIR/diff.trunc"
   mv "$WORK_DIR/diff.trunc" "$WORK_DIR/diff.patch"
   DIFF_NOTE=" (TRUNCATED to ${MAX_DIFF_CHARS} chars; original ${DIFF_SIZE})"
+  # Неполный diff → не считаем review «чистым»: форсим REQUEST_CHANGES ниже.
+  : >"$WORK_DIR/diff_truncated"
 fi
 
 {
@@ -120,10 +122,12 @@ if not review:
 # Решение только локальным парсером таблицы findings.
 # Выход модели (GITHUB_REVIEW_EVENT / «merge-ready») на event не влияет —
 # иначе prompt injection из title/body/diff может выдать ложный APPROVE.
+# Severity — первая колонка строки таблицы (| blocker | … |).
 has_finding_rows = bool(
-    re.search(r"\|\s*(blocker|major|minor)\s*\|", review, flags=re.I)
+    re.search(r"(?im)^\s*\|\s*(blocker|major|minor)\s*\|", review)
 )
-event = "REQUEST_CHANGES" if has_finding_rows else "COMMENT"
+diff_truncated = (work / "diff_truncated").is_file()
+event = "REQUEST_CHANGES" if (has_finding_rows or diff_truncated) else "COMMENT"
 
 # Убираем служебную строку из тела (если модель всё же её написала).
 body_review = re.sub(
