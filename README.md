@@ -129,38 +129,36 @@ docker compose --profile ui up icons-storybook
 # → https://icons.ambt.dev
 ```
 
-### Связка с host (link-override)
+Storybook смотрит в исходники сам — пересборка `dist/` для него не нужна.
 
-На время правок — не публиковать, а линковать. В `frontend/ambt_host/package.json`:
+### Проверка внутри host'а
 
-```json
-"pnpm": {
-  "overrides": {
-    "@ambt-app/icons": "link:../ambt_icons"
-  }
-}
-```
-
-```bash
-cd ../ambt_host && pnpm install   # в lockfile появится link: — не коммитить
-```
-
-Перед коммитом host: снять `pnpm.overrides`, снова `pnpm install`, проверить
-что в `pnpm-lock.yaml` снова tarball с GitHub Packages, не `link:`. Иначе
-CI/Docker упадут.
-
-### Цикл правок
+Манифесты потребителей (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`)
+содержат только опубликованные версии `@ambt-app/*`; `link:` в них отсекается
+pre-commit'ом. Чтобы увидеть незарелизенную иконку в самом host'е, есть
+dev-alias уровня сборки — манифесты и lockfile он не трогает:
 
 ```bash
 # терминал 1 — icons
-pnpm dev                # watch → пересобирает dist/
+pnpm dev                                  # rslib build --watch → dist/
 
-# терминал 2 — host (уже с link-override)
-pnpm dev
+# терминал 2 — host
+AMBT_LOCAL_PKGS=icons pnpm dev            # или =1 / =all / =ui-kit,icons
 ```
 
-Storybook смотрит в исходники сам. Host читает `dist/`: после изменения дождись
-пересборки watch и обнови страницу.
+Две оговорки, обе следуют из того, что alias работает только на этапе
+бандлинга:
+
+- **`dist/` нужно предварительно собрать** — alias указывает на него, а не на
+  исходники. Без `pnpm build` (или watch выше) host покажет прошлую редакцию.
+- **Пакет всё равно должен стоять из registry**: `tsc --noEmit`, IDE и vitest
+  ходят в `node_modules` и про alias не знают.
+
+Ручной `link:` остаётся редким исключением — для случаев, которые alias не
+закрывает. В рабочей копии он допустим, в коммит его не пустит pre-commit.
+
+Полностью решение и его альтернативы — в ADR-002 platform-репо
+(`docs/adr/002-ui-kit.md`, решение 4).
 
 ## Релиз
 
