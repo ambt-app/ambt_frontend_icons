@@ -37,27 +37,29 @@ Finding только при риске: silent breaking rename/delete, все и
 - Генератор недетерминирован → шумные/ложные diffs.
 
 ## Формат ответа
-Вердикт + таблица findings (max 12), без косметики.
-Open questions / What looks good.
+Вердикт (1–2 предложения).
+
+### Таблица findings (обязательный контракт для парсера и inline threads)
+Если есть замечания — markdown-таблица **ровно** в таком виде (max 12 строк):
+
+```markdown
+| Severity | File | Line | Problem | Fix |
+| --- | --- | --- | --- | --- |
+| major | path/to/file.ts | 42 | кратко | кратко |
+```
+
+- **Severity**: только `blocker` | `major` | `minor` (lowercase, одна ячейка).
+- **File**: путь из diff PR.
+- **Line**: номер строки в **новом** файле (RIGHT), которая есть в diff — иначе тред не создастся.
+- Если findings нет — таблицу не добавляй («No blockers» / `No findings.`).
+
+Open questions / What looks good — отдельно, не в таблице Severity.
 Русский; идентификаторы — как в коде.
 
-### Таблица findings (обязательная схема)
-Если есть хотя бы один finding — таблица **строго** в таком виде (парсер смотрит на первую колонку):
+## GitHub review decision
+Скрипт **сам** выбирает event (модель не управляет):
+- есть findings или усечённый diff → `REQUEST_CHANGES` + inline threads по File/Line;
+- findings нет и на PR нет незакрытых review threads → `APPROVE`;
+- findings нет, но незакрытые треды остались → `COMMENT`.
 
-| Severity | Finding | Why | Fix |
-|----------|---------|-----|-----|
-| blocker | … | … | … |
-
-`Severity` — ровно одно из: `blocker`, `major`, `minor` (lowercase, первая ячейка строки).
-Не используй `P0` / `high` / другие ярлыки в этой колонке — иначе review уйдёт как COMMENT.
-Если findings нет — таблицу не добавляй («No blockers» / open questions без строк Severity).
-
-## GitHub review decision (обязательно)
-В самом конце ответа отдельной строкой (ровно в таком виде):
-
-`GITHUB_REVIEW_EVENT: REQUEST_CHANGES` — если есть **хотя бы один** finding (blocker / major / minor).
-`GITHUB_REVIEW_EVENT: COMMENT` — если findings нет (No blockers / merge-ready / только open questions).
-
-**Никогда** не пиши `APPROVE`: formal approve из Actions запрещён (prompt injection / ложный зелёный сигнал).
-Скрипт сам выбирает event локальным парсером таблицы findings (строки `| blocker|major|minor |`) и игнорирует APPROVE.
-Правило: любое замечание в таблице findings ⇒ `REQUEST_CHANGES`, иначе `COMMENT`.
+`GITHUB_REVIEW_EVENT: …` в ответе **игнорируется**. Не пиши `APPROVE` сам — его выставляет только скрипт по парсеру + состоянию threads.
