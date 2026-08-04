@@ -1,14 +1,27 @@
 import type { Meta, StoryObj } from 'storybook-vue3-rsbuild';
 import type { Component } from 'vue';
 import { h } from 'vue';
-import { GithubIcon, GlowIcon, GoogleIcon, HomeIcon, LogOutIcon, MarkIcon } from './icons';
+import {
+  CloseIcon,
+  GithubIcon,
+  GlowIcon,
+  GoogleIcon,
+  HomeIcon,
+  LogOutIcon,
+  MarkIcon,
+  MenuIcon,
+  UserIcon,
+} from './icons';
 
 type IconEntry = readonly [name: string, Icon: Component];
 
 /** Иконки интерфейса: цвет берут из currentColor, поэтому реагируют на контрол `color`. */
 const MONOCHROME: readonly IconEntry[] = [
   ['HomeIcon', HomeIcon],
+  ['UserIcon', UserIcon],
   ['LogOutIcon', LogOutIcon],
+  ['MenuIcon', MenuIcon],
+  ['CloseIcon', CloseIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

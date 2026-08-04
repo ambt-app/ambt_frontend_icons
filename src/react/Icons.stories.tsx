@@ -1,6 +1,16 @@
 import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
-import { GithubIcon, GlowIcon, GoogleIcon, HomeIcon, LogOutIcon, MarkIcon } from './icons';
+import {
+  CloseIcon,
+  GithubIcon,
+  GlowIcon,
+  GoogleIcon,
+  HomeIcon,
+  LogOutIcon,
+  MarkIcon,
+  MenuIcon,
+  UserIcon,
+} from './icons';
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { title?: string; titleId?: string }>;
 type IconEntry = readonly [name: string, Icon: IconComponent];
@@ -8,7 +18,10 @@ type IconEntry = readonly [name: string, Icon: IconComponent];
 /** Иконки интерфейса: цвет берут из currentColor, поэтому реагируют на контрол `color`. */
 const MONOCHROME: readonly IconEntry[] = [
   ['HomeIcon', HomeIcon],
+  ['UserIcon', UserIcon],
   ['LogOutIcon', LogOutIcon],
+  ['MenuIcon', MenuIcon],
+  ['CloseIcon', CloseIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

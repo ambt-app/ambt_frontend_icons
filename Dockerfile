@@ -13,6 +13,10 @@ FROM node:22-alpine AS dev
 WORKDIR /app
 ENV PNPM_HOME=/pnpm CI=true
 ENV PATH=$PNPM_HOME:$PATH
+# pnpm 11 иначе перед каждым `pnpm run` делает implicit install в анонимный
+# volume node_modules и падает (sqlite / lefthook). Как в AGENTS.md для cloud VM.
+RUN mkdir -p /root/.config/pnpm \
+  && printf 'verifyDepsBeforeRun: false\n' > /root/.config/pnpm/config.yaml
 # Только манифесты: слой с зависимостями остаётся в кеше при правках исходников.
 # Сами исходники приезжают bind-mount'ом на /app, а node_modules из образа
 # сохраняет анонимный том (см. docker-compose.yml).

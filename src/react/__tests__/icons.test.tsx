@@ -1,13 +1,26 @@
 import { render, screen } from '@testing-library/react';
 import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
-import { GithubIcon, GlowIcon, GoogleIcon, HomeIcon, LogOutIcon, MarkIcon } from '../index';
+import {
+  CloseIcon,
+  GithubIcon,
+  GlowIcon,
+  GoogleIcon,
+  HomeIcon,
+  LogOutIcon,
+  MarkIcon,
+  MenuIcon,
+  UserIcon,
+} from '../index';
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { title?: string; titleId?: string }>;
 
 const ICONS: [name: string, Icon: IconComponent][] = [
   ['HomeIcon', HomeIcon],
+  ['UserIcon', UserIcon],
   ['LogOutIcon', LogOutIcon],
+  ['MenuIcon', MenuIcon],
+  ['CloseIcon', CloseIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -25,18 +38,21 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the six documented icons', async () => {
+  it('exports exactly the nine documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'CloseIcon',
       'GithubIcon',
       'GlowIcon',
       'GoogleIcon',
       'HomeIcon',
       'LogOutIcon',
       'MarkIcon',
+      'MenuIcon',
+      'UserIcon',
     ]);
   });
 });
@@ -83,7 +99,7 @@ describe.each(ICONS)('%s', (_name, Icon) => {
 
 describe('colors', () => {
   it('paints interface icons with currentColor', () => {
-    for (const Icon of [HomeIcon, LogOutIcon]) {
+    for (const Icon of [HomeIcon, UserIcon, LogOutIcon, MenuIcon, CloseIcon]) {
       const svg = renderIcon(<Icon />);
 
       expect(svg.querySelector('[stroke="currentColor"], [fill="currentColor"]')).not.toBeNull();

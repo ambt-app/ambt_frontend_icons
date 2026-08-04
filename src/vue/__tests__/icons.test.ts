@@ -1,11 +1,24 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import type { Component } from 'vue';
-import { GithubIcon, GlowIcon, GoogleIcon, HomeIcon, LogOutIcon, MarkIcon } from '../index';
+import {
+  CloseIcon,
+  GithubIcon,
+  GlowIcon,
+  GoogleIcon,
+  HomeIcon,
+  LogOutIcon,
+  MarkIcon,
+  MenuIcon,
+  UserIcon,
+} from '../index';
 
 const ICONS: [name: string, Icon: Component][] = [
   ['HomeIcon', HomeIcon],
+  ['UserIcon', UserIcon],
   ['LogOutIcon', LogOutIcon],
+  ['MenuIcon', MenuIcon],
+  ['CloseIcon', CloseIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -23,16 +36,19 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the six documented icons', async () => {
+  it('exports exactly the nine documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'CloseIcon',
       'GithubIcon',
       'GlowIcon',
       'GoogleIcon',
       'HomeIcon',
       'LogOutIcon',
       'MarkIcon',
+      'MenuIcon',
+      'UserIcon',
     ]);
   });
 });
@@ -79,7 +95,7 @@ describe.each(ICONS)('%s', (_name, Icon) => {
 
 describe('colors', () => {
   it('paints interface icons with currentColor', () => {
-    for (const Icon of [HomeIcon, LogOutIcon]) {
+    for (const Icon of [HomeIcon, UserIcon, LogOutIcon, MenuIcon, CloseIcon]) {
       const svg = mountIcon(Icon);
 
       expect(svg.querySelector('[stroke="currentColor"], [fill="currentColor"]')).not.toBeNull();

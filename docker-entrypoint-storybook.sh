@@ -3,11 +3,14 @@
 # React :6006 (icons.ambt.dev) и Vue :6007 (icons-vue.ambt.dev).
 # Если один процесс падает — гасим второй и выходим, чтобы healthcheck/compose
 # увидели аварию, а не «частично живой» контейнер.
+#
+# `pnpm exec` вместо `pnpm storybook`: не триггерит verifyDepsBeforeRun /
+# implicit install в анонимный volume node_modules.
 set -eu
 
-pnpm storybook &
+pnpm exec storybook dev -p 6006 --no-open &
 pid_react=$!
-pnpm storybook:vue &
+pnpm exec storybook dev -c .storybook-vue -p 6007 --no-open &
 pid_vue=$!
 
 term() {
