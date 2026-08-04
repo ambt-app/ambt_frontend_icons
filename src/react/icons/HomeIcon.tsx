@@ -4,7 +4,7 @@ interface SVGRProps {
   title?: string;
   titleId?: string;
 }
-const SvgHomeIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
+const HomeIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={24}
@@ -25,4 +25,4 @@ const SvgHomeIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVG
     />
   </svg>
 );
-export default SvgHomeIcon;
+export default HomeIcon;

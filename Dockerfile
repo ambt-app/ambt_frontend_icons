@@ -6,6 +6,7 @@
 # CI (workflow `release.yml` по пушу тега `v*`), не докер. Поэтому здесь нет ни стадии
 # сборки библиотеки, ни nginx/prod-стадии.
 #
+# Два дев-сервера: React (:6006 → icons.ambt.dev) и Vue (:6007 → icons-vue.ambt.dev).
 # Build-контекст — каталог самого пакета (./frontend/ambt_icons).
 
 FROM node:22-alpine AS dev
@@ -20,5 +21,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 # --ignore-scripts: lefthook prepare требует git, которого нет в alpine-образе node;
 # хуки нужны локальным checkout'ам, а не рантайму контейнера.
 RUN corepack enable pnpm && corepack install && pnpm install --frozen-lockfile --ignore-scripts
-EXPOSE 6006
-CMD ["pnpm", "storybook"]
+COPY docker-entrypoint-storybook.sh /docker-entrypoint-storybook.sh
+RUN chmod +x /docker-entrypoint-storybook.sh
+EXPOSE 6006 6007
+CMD ["/docker-entrypoint-storybook.sh"]

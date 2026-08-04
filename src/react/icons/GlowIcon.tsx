@@ -4,7 +4,7 @@ interface SVGRProps {
   title?: string;
   titleId?: string;
 }
-const SvgGlowIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
+const GlowIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={800}
@@ -48,4 +48,4 @@ const SvgGlowIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVG
     </defs>
   </svg>
 );
-export default SvgGlowIcon;
+export default GlowIcon;

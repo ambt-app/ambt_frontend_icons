@@ -1,6 +1,6 @@
 {
   "name": "@ambt-app/icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "packageManager": "pnpm@11.18.0",
   "files": [
@@ -8,24 +8,30 @@
   ],
   "sideEffects": false,
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
     }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "icons:clean": "node -e \"require('node:fs').rmSync('src/icons', { recursive: true, force: true })\"",
-    "icons:gen": "pnpm icons:clean && svgr --config-file svgr.monochrome.cjs --out-dir src/icons --ext tsx --no-index -- src/assets/monochrome && svgr --config-file svgr.brand.cjs --out-dir src/icons --ext tsx --index-template scripts/index-template.cjs -- src/assets/brand && node -e \"require('node:fs').renameSync('src/icons/index.tsx', 'src/icons/index.ts')\" && biome check --write --no-errors-on-unmatched src/icons",
-    "icons:check": "pnpm icons:gen && git diff --exit-code src/icons",
+    "icons:gen": "node scripts/icons-gen.cjs",
+    "icons:check": "pnpm icons:gen && git diff --exit-code src/react/icons src/vue/icons",
     "prebuild": "pnpm icons:gen",
-    "build": "rslib build",
+    "build": "rslib build && vue-tsc -p tsconfig.vue-dts.json",
     "dev": "rslib build --watch",
+    "dev:dts": "vue-tsc -p tsconfig.vue-dts.json --watch",
     "storybook": "storybook dev -p 6006 --no-open",
+    "storybook:vue": "storybook dev -c .storybook-vue -p 6007 --no-open",
     "build-storybook": "storybook build",
-    "typecheck": "tsc --noEmit",
+    "build-storybook:vue": "storybook build -c .storybook-vue -o storybook-static-vue",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.vue-check.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -34,31 +40,46 @@
     "prepare": "node -e \"if (!process.env.CI) require('child_process').execSync('lefthook install', {stdio: 'inherit'})\""
   },
   "peerDependencies": {
-    "react": "^19.2.0"
+    "react": "^19.2.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
     "@rsbuild/core": "^2.1.9",
     "@rsbuild/plugin-react": "^2.1.0",
+    "@rsbuild/plugin-vue": "^2.0.1",
     "@rslib/core": "^0.23.2",
     "@storybook/addon-docs": "^10.5.5",
-    "@svgr/cli": "^8.1.0",
+    "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
-    "@svgr/plugin-svgo": "^8.1.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-vue": "^6.0.8",
     "@vitest/coverage-v8": "^4.1.10",
+    "@vue/test-utils": "^2.4.6",
     "jsdom": "^30.0.1",
     "lefthook": "^2.1.10",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "storybook": "^10.5.5",
     "storybook-react-rsbuild": "^3.3.4",
+    "storybook-vue3-rsbuild": "^3.4.0",
+    "svgo": "^3.3.2",
     "typescript": "^5.9.0",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
   }
 }

@@ -6,18 +6,18 @@ pre-commit:
       run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
 
-    # Источник иконок — .svg: правка ассета обязана приехать в src/icons тем же коммитом.
+    # Источник иконок — .svg: правка ассета обязана приехать в react/vue icons тем же коммитом.
     - name: icons-gen
       glob: "src/assets/**/*.svg"
       run: pnpm icons:gen
       stage_fixed: true
 
     - name: typecheck
-      glob: "*.{ts,tsx}"
+      glob: "*.{ts,tsx,vue}"
       run: pnpm typecheck
 
     - name: tests-related
-      glob: "*.{ts,tsx}"
+      glob: "*.{ts,tsx,vue}"
       exclude:
         - "*.test.{ts,tsx}"
         - "*.stories.{ts,tsx}"

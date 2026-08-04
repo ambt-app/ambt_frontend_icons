@@ -4,7 +4,7 @@ interface SVGRProps {
   title?: string;
   titleId?: string;
 }
-const SvgGithubIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
+const GithubIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={18}
@@ -32,4 +32,4 @@ const SvgGithubIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & S
     </defs>
   </svg>
 );
-export default SvgGithubIcon;
+export default GithubIcon;

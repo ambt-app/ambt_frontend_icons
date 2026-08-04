@@ -1,0 +1,121 @@
+import { mount } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
+import type { Component } from 'vue';
+import { GithubIcon, GlowIcon, GoogleIcon, HomeIcon, LogOutIcon, MarkIcon } from '../index';
+
+const ICONS: [name: string, Icon: Component][] = [
+  ['HomeIcon', HomeIcon],
+  ['LogOutIcon', LogOutIcon],
+  ['MarkIcon', MarkIcon],
+  ['GlowIcon', GlowIcon],
+  ['GithubIcon', GithubIcon],
+  ['GoogleIcon', GoogleIcon],
+];
+
+/** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
+const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVGElement => {
+  const wrapper = mount(Icon, { props });
+  const svg = wrapper.find('svg');
+  if (!svg.exists()) {
+    throw new Error('icon did not render an <svg> element');
+  }
+  return svg.element as SVGSVGElement;
+};
+
+describe('public API', () => {
+  it('exports exactly the six documented icons', async () => {
+    const publicApi = await import('../index');
+
+    expect(Object.keys(publicApi).sort()).toEqual([
+      'GithubIcon',
+      'GlowIcon',
+      'GoogleIcon',
+      'HomeIcon',
+      'LogOutIcon',
+      'MarkIcon',
+    ]);
+  });
+});
+
+describe.each(ICONS)('%s', (_name, Icon) => {
+  it('renders an svg with a viewBox', () => {
+    const svg = mountIcon(Icon);
+
+    expect(svg.getAttribute('viewBox')).toBeTruthy();
+  });
+
+  it('is decorative by default', () => {
+    const svg = mountIcon(Icon);
+
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(svg.getAttribute('role')).toBeNull();
+    expect(svg.querySelector('title')).toBeNull();
+  });
+
+  it('becomes an accessible image when title is passed', () => {
+    const svg = mountIcon(Icon, { title: 'Ambit' });
+
+    expect(svg.getAttribute('role')).toBe('img');
+    expect(svg.getAttribute('aria-hidden')).toBeNull();
+    expect(svg.querySelector('title')?.textContent).toBe('Ambit');
+  });
+
+  it('wires titleId into aria-labelledby', () => {
+    const svg = mountIcon(Icon, { title: 'Ambit', titleId: 'icon-title' });
+
+    expect(svg.getAttribute('aria-labelledby')).toBe('icon-title');
+    expect(svg.querySelector('title')?.getAttribute('id')).toBe('icon-title');
+  });
+
+  it('forwards attrs to the svg element and lets them win over defaults', () => {
+    const svg = mountIcon(Icon, { class: 'icon', width: 48, height: 48, 'data-testid': 'icon' });
+
+    expect(svg.getAttribute('width')).toBe('48');
+    expect(svg.getAttribute('height')).toBe('48');
+    expect(svg.getAttribute('class')).toContain('icon');
+    expect(svg.getAttribute('data-testid')).toBe('icon');
+  });
+});
+
+describe('colors', () => {
+  it('paints interface icons with currentColor', () => {
+    for (const Icon of [HomeIcon, LogOutIcon]) {
+      const svg = mountIcon(Icon);
+
+      expect(svg.querySelector('[stroke="currentColor"], [fill="currentColor"]')).not.toBeNull();
+    }
+  });
+
+  it('keeps brand colors untouched', () => {
+    const google = mountIcon(GoogleIcon);
+
+    expect(google.querySelector('[fill="#4285F4"]')).not.toBeNull();
+  });
+
+  it('keeps the --accent custom property in brand gradients', () => {
+    for (const Icon of [MarkIcon, GlowIcon]) {
+      const svg = mountIcon(Icon);
+      const stops = [...svg.querySelectorAll('stop')].map((stop) =>
+        stop.getAttribute('stop-color'),
+      );
+
+      expect(stops).toContain('var(--accent)');
+    }
+  });
+});
+
+describe('ids', () => {
+  it('prefixes ids per source file so two icons never collide', () => {
+    const collectIds = (svg: SVGSVGElement) =>
+      [...svg.querySelectorAll('[id]')].map((node) => node.id);
+
+    const markIds = collectIds(mountIcon(MarkIcon));
+    const githubIds = collectIds(mountIcon(GithubIcon));
+
+    expect(markIds.length).toBeGreaterThan(0);
+    expect(githubIds.length).toBeGreaterThan(0);
+    expect(markIds.every((id) => id.startsWith('mark-icon'))).toBe(true);
+    expect(githubIds.every((id) => id.startsWith('github-icon'))).toBe(true);
+    expect(markIds.filter((id) => githubIds.includes(id))).toEqual([]);
+  });
+});

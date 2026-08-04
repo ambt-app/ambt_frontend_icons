@@ -4,7 +4,7 @@ interface SVGRProps {
   title?: string;
   titleId?: string;
 }
-const SvgLogOutIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
+const LogOutIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={24}
@@ -25,4 +25,4 @@ const SvgLogOutIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & S
     />
   </svg>
 );
-export default SvgLogOutIcon;
+export default LogOutIcon;

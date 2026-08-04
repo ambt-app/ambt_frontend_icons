@@ -4,7 +4,7 @@ interface SVGRProps {
   title?: string;
   titleId?: string;
 }
-const SvgMarkIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
+const MarkIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={30}
@@ -90,4 +90,4 @@ const SvgMarkIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVG
     </defs>
   </svg>
 );
-export default SvgMarkIcon;
+export default MarkIcon;
