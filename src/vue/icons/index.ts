@@ -1,4 +1,5 @@
 export { default as CloseIcon } from './CloseIcon.vue';
+export { default as EyeIcon } from './EyeIcon.vue';
 export { default as GithubIcon } from './GithubIcon.vue';
 export { default as GlowIcon } from './GlowIcon.vue';
 export { default as GoogleIcon } from './GoogleIcon.vue';

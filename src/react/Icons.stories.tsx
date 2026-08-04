@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import {
   CloseIcon,
+  EyeIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
@@ -22,6 +23,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['LogOutIcon', LogOutIcon],
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
+  ['EyeIcon', EyeIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
