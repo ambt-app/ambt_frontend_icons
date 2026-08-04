@@ -3,6 +3,7 @@ import type { Component } from 'vue';
 import { h } from 'vue';
 import {
   CloseIcon,
+  EyeIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
@@ -22,6 +23,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['LogOutIcon', LogOutIcon],
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
+  ['EyeIcon', EyeIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

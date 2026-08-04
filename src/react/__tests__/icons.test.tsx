@@ -3,6 +3,7 @@ import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   CloseIcon,
+  EyeIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
@@ -21,6 +22,7 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['LogOutIcon', LogOutIcon],
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
+  ['EyeIcon', EyeIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -38,13 +40,14 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the nine documented icons', async () => {
+  it('exports exactly the ten documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'CloseIcon',
+      'EyeIcon',
       'GithubIcon',
       'GlowIcon',
       'GoogleIcon',
@@ -99,7 +102,7 @@ describe.each(ICONS)('%s', (_name, Icon) => {
 
 describe('colors', () => {
   it('paints interface icons with currentColor', () => {
-    for (const Icon of [HomeIcon, UserIcon, LogOutIcon, MenuIcon, CloseIcon]) {
+    for (const Icon of [HomeIcon, UserIcon, LogOutIcon, MenuIcon, CloseIcon, EyeIcon]) {
       const svg = renderIcon(<Icon />);
 
       expect(svg.querySelector('[stroke="currentColor"], [fill="currentColor"]')).not.toBeNull();

@@ -51,7 +51,7 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 ## Публичный API
 
 Одинаковые имена в обоих входах: `HomeIcon`, `UserIcon`, `LogOutIcon`, `MenuIcon`,
-`CloseIcon`, `MarkIcon`, `GlowIcon`, `GithubIcon`, `GoogleIcon`.
+`CloseIcon`, `EyeIcon`, `MarkIcon`, `GlowIcon`, `GithubIcon`, `GoogleIcon`.
 
 | Проп | Тип | Что делает |
 | --- | --- | --- |
