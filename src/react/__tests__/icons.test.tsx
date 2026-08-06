@@ -137,8 +137,19 @@ describe('ids', () => {
 
     expect(markIds.length).toBeGreaterThan(0);
     expect(githubIds.length).toBeGreaterThan(0);
-    expect(markIds.every((id) => id.startsWith('mark-icon'))).toBe(true);
-    expect(githubIds.every((id) => id.startsWith('github-icon'))).toBe(true);
+    expect(markIds.every((id) => id.includes('mark-icon'))).toBe(true);
+    expect(githubIds.every((id) => id.includes('github-icon'))).toBe(true);
     expect(markIds.filter((id) => githubIds.includes(id))).toEqual([]);
+  });
+
+  it('gives each MarkIcon instance its own gradient ids', () => {
+    const collectIds = (svg: SVGSVGElement) =>
+      [...svg.querySelectorAll('[id]')].map((node) => node.id);
+
+    const first = collectIds(renderIcon(<MarkIcon />));
+    const second = collectIds(renderIcon(<MarkIcon />));
+
+    expect(first.length).toBeGreaterThan(0);
+    expect(first.filter((id) => second.includes(id))).toEqual([]);
   });
 });

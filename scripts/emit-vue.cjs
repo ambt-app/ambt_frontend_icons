@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { injectVueUniqueIds } = require('./inject-unique-ids.cjs');
 const { toComponentName, splitSvg, formatVueStaticAttrs } = require('./svg-utils.cjs');
 
 /**
@@ -47,7 +48,7 @@ ${indentedChildren}
 `;
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, `${componentName}.vue`), sfc);
+  fs.writeFileSync(path.join(outDir, `${componentName}.vue`), injectVueUniqueIds(sfc));
   return componentName;
 }
 

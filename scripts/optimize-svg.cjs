@@ -3,8 +3,8 @@ const { optimize } = require('svgo');
 /**
  * Плагины svgo. preset-default трогаем точечно:
  * - removeViewBox: false — без viewBox иконка перестаёт масштабироваться;
- * - prefixIds — статический префикс по имени файла вместо рантайм-useId(),
- *   благодаря чему id внутри clipPath / filter / gradient не пересекаются между иконками.
+ * - prefixIds — статический префикс по имени файла (разные иконки не делят id).
+ *   Уникальность между инстансами одной иконки — useId в emit-react / emit-vue.
  */
 const svgoPlugins = [
   {
