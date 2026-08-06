@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { transform } = require('@svgr/core');
+const { injectReactUniqueIds } = require('./inject-unique-ids.cjs');
 const { toComponentName } = require('./svg-utils.cjs');
 
 /** Общие опции SVGR (без svgo — оптимизация уже в optimize-svg). */
@@ -33,7 +34,7 @@ async function emitReactIcon(optimizedSvg, outDir, sourceFileName) {
   });
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, `${componentName}.tsx`), `${code}\n`);
+  fs.writeFileSync(path.join(outDir, `${componentName}.tsx`), `${injectReactUniqueIds(code)}\n`);
   return componentName;
 }
 

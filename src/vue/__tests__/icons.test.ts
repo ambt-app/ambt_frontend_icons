@@ -133,8 +133,28 @@ describe('ids', () => {
 
     expect(markIds.length).toBeGreaterThan(0);
     expect(githubIds.length).toBeGreaterThan(0);
-    expect(markIds.every((id) => id.startsWith('mark-icon'))).toBe(true);
-    expect(githubIds.every((id) => id.startsWith('github-icon'))).toBe(true);
+    expect(markIds.every((id) => id.includes('mark-icon'))).toBe(true);
+    expect(githubIds.every((id) => id.includes('github-icon'))).toBe(true);
     expect(markIds.filter((id) => githubIds.includes(id))).toEqual([]);
+  });
+
+  it('gives each MarkIcon instance its own gradient ids', () => {
+    const wrapper = mount({
+      components: { MarkIcon },
+      template: '<div><MarkIcon /><MarkIcon /></div>',
+    });
+    const [firstSvg, secondSvg] = wrapper.findAll('svg');
+    if (!firstSvg || !secondSvg) {
+      throw new Error('expected two MarkIcon svgs');
+    }
+
+    const collectIds = (svg: SVGSVGElement) =>
+      [...svg.querySelectorAll('[id]')].map((node) => node.id);
+
+    const first = collectIds(firstSvg.element as SVGSVGElement);
+    const second = collectIds(secondSvg.element as SVGSVGElement);
+
+    expect(first.length).toBeGreaterThan(0);
+    expect(first.filter((id) => second.includes(id))).toEqual([]);
   });
 });
