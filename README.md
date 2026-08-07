@@ -51,7 +51,8 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 ## Публичный API
 
 Одинаковые имена в обоих входах: `HomeIcon`, `UserIcon`, `LogOutIcon`, `MenuIcon`,
-`CloseIcon`, `EyeIcon`, `MarkIcon`, `GlowIcon`, `GithubIcon`, `GoogleIcon`.
+`CloseIcon`, `EyeIcon`, `EditIcon`, `CheckIcon`, `MarkIcon`, `GlowIcon`, `GithubIcon`,
+`GoogleIcon`.
 
 | Проп | Тип | Что делает |
 | --- | --- | --- |
@@ -82,7 +83,7 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 
 ```text
 src/
-  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, log-out, menu, close)
+  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, log-out, menu, close, eye, edit, check)
   assets/brand/         исходные .svg с фирменными цветами (mark, glow, github, google)
   react/icons/          СГЕНЕРИРОВАНО: *.tsx + index.ts, руками не править
   react/index.ts        публичный API `@ambt-app/icons/react`
