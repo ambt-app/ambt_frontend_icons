@@ -1,4 +1,6 @@
+export { default as CheckIcon } from './CheckIcon.vue';
 export { default as CloseIcon } from './CloseIcon.vue';
+export { default as EditIcon } from './EditIcon.vue';
 export { default as EyeIcon } from './EyeIcon.vue';
 export { default as GithubIcon } from './GithubIcon.vue';
 export { default as GlowIcon } from './GlowIcon.vue';

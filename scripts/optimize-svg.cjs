@@ -24,6 +24,8 @@ const MONOCHROME_COLOR_MAP = {
   '#000000': 'currentColor',
   '#fff': 'currentColor',
   '#ffffff': 'currentColor',
+  // Серый штрих из Figma Icons canvas (Icon / *).
+  '#9e9eb0': 'currentColor',
 };
 
 /**

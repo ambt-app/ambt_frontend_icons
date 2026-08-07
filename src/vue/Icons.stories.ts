@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from 'storybook-vue3-rsbuild';
 import type { Component } from 'vue';
 import { h } from 'vue';
 import {
+  CheckIcon,
   CloseIcon,
+  EditIcon,
   EyeIcon,
   GithubIcon,
   GlowIcon,
@@ -24,6 +26,8 @@ const MONOCHROME: readonly IconEntry[] = [
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
   ['EyeIcon', EyeIcon],
+  ['EditIcon', EditIcon],
+  ['CheckIcon', CheckIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

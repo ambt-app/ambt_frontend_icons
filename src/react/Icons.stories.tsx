@@ -1,7 +1,9 @@
 import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import {
+  CheckIcon,
   CloseIcon,
+  EditIcon,
   EyeIcon,
   GithubIcon,
   GlowIcon,
@@ -24,6 +26,8 @@ const MONOCHROME: readonly IconEntry[] = [
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
   ['EyeIcon', EyeIcon],
+  ['EditIcon', EditIcon],
+  ['CheckIcon', CheckIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

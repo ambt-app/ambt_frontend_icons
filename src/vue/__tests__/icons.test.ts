@@ -2,7 +2,9 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import type { Component } from 'vue';
 import {
+  CheckIcon,
   CloseIcon,
+  EditIcon,
   EyeIcon,
   GithubIcon,
   GlowIcon,
@@ -21,6 +23,8 @@ const ICONS: [name: string, Icon: Component][] = [
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
   ['EyeIcon', EyeIcon],
+  ['EditIcon', EditIcon],
+  ['CheckIcon', CheckIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -38,11 +42,13 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the ten documented icons', async () => {
+  it('exports exactly the twelve documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'CheckIcon',
       'CloseIcon',
+      'EditIcon',
       'EyeIcon',
       'GithubIcon',
       'GlowIcon',
@@ -98,7 +104,16 @@ describe.each(ICONS)('%s', (_name, Icon) => {
 
 describe('colors', () => {
   it('paints interface icons with currentColor', () => {
-    for (const Icon of [HomeIcon, UserIcon, LogOutIcon, MenuIcon, CloseIcon, EyeIcon]) {
+    for (const Icon of [
+      HomeIcon,
+      UserIcon,
+      LogOutIcon,
+      MenuIcon,
+      CloseIcon,
+      EyeIcon,
+      EditIcon,
+      CheckIcon,
+    ]) {
       const svg = mountIcon(Icon);
 
       expect(svg.querySelector('[stroke="currentColor"], [fill="currentColor"]')).not.toBeNull();
