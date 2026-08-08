@@ -30,5 +30,8 @@
     "rslib.config.ts",
     "vitest.config.ts",
     "src/env.d.ts"
-  ]
+  ],
+  "vueCompilerOptions": {
+    "checkUnknownComponents": true
+  }
 }
