@@ -9,10 +9,12 @@ import {
   GlowIcon,
   GoogleIcon,
   HomeIcon,
+  InfoIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   UserIcon,
+  WarningIcon,
 } from './icons';
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { title?: string; titleId?: string }>;
@@ -28,6 +30,8 @@ const MONOCHROME: readonly IconEntry[] = [
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
+  ['WarningIcon', WarningIcon],
+  ['InfoIcon', InfoIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

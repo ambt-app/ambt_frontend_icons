@@ -10,10 +10,12 @@ import {
   GlowIcon,
   GoogleIcon,
   HomeIcon,
+  InfoIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   UserIcon,
+  WarningIcon,
 } from './icons';
 
 type IconEntry = readonly [name: string, Icon: Component];
@@ -28,6 +30,8 @@ const MONOCHROME: readonly IconEntry[] = [
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
+  ['WarningIcon', WarningIcon],
+  ['InfoIcon', InfoIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
