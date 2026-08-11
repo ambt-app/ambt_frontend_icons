@@ -14,6 +14,7 @@ import {
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  PlusIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -27,6 +28,7 @@ const ICONS: [name: string, Icon: Component][] = [
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
+  ['PlusIcon', PlusIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
   ['MarkIcon', MarkIcon],
@@ -46,7 +48,7 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the fourteen documented icons', async () => {
+  it('exports exactly the fifteen documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
@@ -62,6 +64,7 @@ describe('public API', () => {
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
+      'PlusIcon',
       'UserIcon',
       'WarningIcon',
     ]);

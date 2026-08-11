@@ -10,5 +10,6 @@ export { default as InfoIcon } from './InfoIcon.vue';
 export { default as LogOutIcon } from './LogOutIcon.vue';
 export { default as MarkIcon } from './MarkIcon.vue';
 export { default as MenuIcon } from './MenuIcon.vue';
+export { default as PlusIcon } from './PlusIcon.vue';
 export { default as UserIcon } from './UserIcon.vue';
 export { default as WarningIcon } from './WarningIcon.vue';

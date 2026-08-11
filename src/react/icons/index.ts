@@ -10,5 +10,6 @@ export { default as InfoIcon } from './InfoIcon';
 export { default as LogOutIcon } from './LogOutIcon';
 export { default as MarkIcon } from './MarkIcon';
 export { default as MenuIcon } from './MenuIcon';
+export { default as PlusIcon } from './PlusIcon';
 export { default as UserIcon } from './UserIcon';
 export { default as WarningIcon } from './WarningIcon';
