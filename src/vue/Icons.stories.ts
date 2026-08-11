@@ -14,6 +14,7 @@ import {
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  PlusIcon,
   UserIcon,
   WarningIcon,
 } from './icons';
@@ -30,6 +31,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
+  ['PlusIcon', PlusIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
 ];
