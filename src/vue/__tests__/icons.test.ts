@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import type { Component } from 'vue';
 import {
+  ArrowIcon,
   CheckIcon,
   CloseIcon,
   EditIcon,
@@ -11,10 +12,14 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  LinkIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  OrganizationIcon,
   PlusIcon,
+  SearchIcon,
+  SystemSettingsIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -31,6 +36,11 @@ const ICONS: [name: string, Icon: Component][] = [
   ['PlusIcon', PlusIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
+  ['OrganizationIcon', OrganizationIcon],
+  ['LinkIcon', LinkIcon],
+  ['SystemSettingsIcon', SystemSettingsIcon],
+  ['SearchIcon', SearchIcon],
+  ['ArrowIcon', ArrowIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -48,10 +58,11 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the fifteen documented icons', async () => {
+  it('exports exactly the twenty documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'ArrowIcon',
       'CheckIcon',
       'CloseIcon',
       'EditIcon',
@@ -61,10 +72,14 @@ describe('public API', () => {
       'GoogleIcon',
       'HomeIcon',
       'InfoIcon',
+      'LinkIcon',
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
+      'OrganizationIcon',
       'PlusIcon',
+      'SearchIcon',
+      'SystemSettingsIcon',
       'UserIcon',
       'WarningIcon',
     ]);
@@ -122,8 +137,14 @@ describe('colors', () => {
       EyeIcon,
       EditIcon,
       CheckIcon,
+      PlusIcon,
       WarningIcon,
       InfoIcon,
+      OrganizationIcon,
+      LinkIcon,
+      SystemSettingsIcon,
+      SearchIcon,
+      ArrowIcon,
     ]) {
       const svg = mountIcon(Icon);
 

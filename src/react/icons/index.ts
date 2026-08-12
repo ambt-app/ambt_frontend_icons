@@ -1,3 +1,4 @@
+export { default as ArrowIcon } from './ArrowIcon';
 export { default as CheckIcon } from './CheckIcon';
 export { default as CloseIcon } from './CloseIcon';
 export { default as EditIcon } from './EditIcon';
@@ -7,9 +8,13 @@ export { default as GlowIcon } from './GlowIcon';
 export { default as GoogleIcon } from './GoogleIcon';
 export { default as HomeIcon } from './HomeIcon';
 export { default as InfoIcon } from './InfoIcon';
+export { default as LinkIcon } from './LinkIcon';
 export { default as LogOutIcon } from './LogOutIcon';
 export { default as MarkIcon } from './MarkIcon';
 export { default as MenuIcon } from './MenuIcon';
+export { default as OrganizationIcon } from './OrganizationIcon';
 export { default as PlusIcon } from './PlusIcon';
+export { default as SearchIcon } from './SearchIcon';
+export { default as SystemSettingsIcon } from './SystemSettingsIcon';
 export { default as UserIcon } from './UserIcon';
 export { default as WarningIcon } from './WarningIcon';

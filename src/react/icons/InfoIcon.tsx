@@ -17,8 +17,8 @@ const InfoIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVGRPr
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <circle cx={12} cy={12} r={8} stroke="currentColor" strokeWidth={2} />
-    <path stroke="currentColor" strokeLinecap="round" strokeWidth={2} d="M12 11.5v5m0-8h.01" />
+    <circle cx={12} cy={12} r={8.25} stroke="currentColor" strokeWidth={1.5} />
+    <path stroke="currentColor" strokeLinecap="round" strokeWidth={1.5} d="M12 11.5v5m0-8h.01" />
   </svg>
 );
 export default InfoIcon;

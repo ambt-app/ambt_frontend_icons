@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
+  ArrowIcon,
   CheckIcon,
   CloseIcon,
   EditIcon,
@@ -11,10 +12,14 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  LinkIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  OrganizationIcon,
   PlusIcon,
+  SearchIcon,
+  SystemSettingsIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -33,6 +38,11 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['PlusIcon', PlusIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
+  ['OrganizationIcon', OrganizationIcon],
+  ['LinkIcon', LinkIcon],
+  ['SystemSettingsIcon', SystemSettingsIcon],
+  ['SearchIcon', SearchIcon],
+  ['ArrowIcon', ArrowIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -50,12 +60,13 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the fifteen documented icons', async () => {
+  it('exports exactly the twenty documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'ArrowIcon',
       'CheckIcon',
       'CloseIcon',
       'EditIcon',
@@ -65,10 +76,14 @@ describe('public API', () => {
       'GoogleIcon',
       'HomeIcon',
       'InfoIcon',
+      'LinkIcon',
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
+      'OrganizationIcon',
       'PlusIcon',
+      'SearchIcon',
+      'SystemSettingsIcon',
       'UserIcon',
       'WarningIcon',
     ]);
@@ -126,8 +141,14 @@ describe('colors', () => {
       EyeIcon,
       EditIcon,
       CheckIcon,
+      PlusIcon,
       WarningIcon,
       InfoIcon,
+      OrganizationIcon,
+      LinkIcon,
+      SystemSettingsIcon,
+      SearchIcon,
+      ArrowIcon,
     ]) {
       const svg = renderIcon(<Icon />);
 

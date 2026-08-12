@@ -20,6 +20,6 @@ defineProps<{
     v-bind="$attrs"
   >
     <title v-if="title" :id="titleId">{{ title }}</title>
-  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 11.5v5m0-8h.01"/>
+  <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 11.5v5m0-8h.01"/>
   </svg>
 </template>

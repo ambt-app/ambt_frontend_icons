@@ -21,10 +21,10 @@ const WarningIcon = ({ title, titleId, ...props }: SVGProps<SVGSVGElement> & SVG
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={2}
+      strokeWidth={1.5}
       d="m12 4 9.24 16H2.76z"
     />
-    <path stroke="currentColor" strokeLinecap="round" strokeWidth={2} d="M12 10.5V15" />
+    <path stroke="currentColor" strokeLinecap="round" strokeWidth={1.5} d="M12 10.5V15" />
     <circle cx={12} cy={17.5} r={0.75} fill="currentColor" />
   </svg>
 );

@@ -1,3 +1,4 @@
+export { default as ArrowIcon } from './ArrowIcon.vue';
 export { default as CheckIcon } from './CheckIcon.vue';
 export { default as CloseIcon } from './CloseIcon.vue';
 export { default as EditIcon } from './EditIcon.vue';
@@ -7,9 +8,13 @@ export { default as GlowIcon } from './GlowIcon.vue';
 export { default as GoogleIcon } from './GoogleIcon.vue';
 export { default as HomeIcon } from './HomeIcon.vue';
 export { default as InfoIcon } from './InfoIcon.vue';
+export { default as LinkIcon } from './LinkIcon.vue';
 export { default as LogOutIcon } from './LogOutIcon.vue';
 export { default as MarkIcon } from './MarkIcon.vue';
 export { default as MenuIcon } from './MenuIcon.vue';
+export { default as OrganizationIcon } from './OrganizationIcon.vue';
 export { default as PlusIcon } from './PlusIcon.vue';
+export { default as SearchIcon } from './SearchIcon.vue';
+export { default as SystemSettingsIcon } from './SystemSettingsIcon.vue';
 export { default as UserIcon } from './UserIcon.vue';
 export { default as WarningIcon } from './WarningIcon.vue';
