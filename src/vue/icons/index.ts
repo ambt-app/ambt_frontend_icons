@@ -1,6 +1,7 @@
 export { default as ArrowIcon } from './ArrowIcon.vue';
 export { default as CheckIcon } from './CheckIcon.vue';
 export { default as CloseIcon } from './CloseIcon.vue';
+export { default as DocumentIcon } from './DocumentIcon.vue';
 export { default as EditIcon } from './EditIcon.vue';
 export { default as EyeIcon } from './EyeIcon.vue';
 export { default as GithubIcon } from './GithubIcon.vue';

@@ -5,6 +5,7 @@ import {
   ArrowIcon,
   CheckIcon,
   CloseIcon,
+  DocumentIcon,
   EditIcon,
   EyeIcon,
   GithubIcon,
@@ -32,6 +33,7 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['LogOutIcon', LogOutIcon],
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
+  ['DocumentIcon', DocumentIcon],
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
@@ -60,7 +62,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty documented icons', async () => {
+  it('exports exactly the twenty-one documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -69,6 +71,7 @@ describe('public API', () => {
       'ArrowIcon',
       'CheckIcon',
       'CloseIcon',
+      'DocumentIcon',
       'EditIcon',
       'EyeIcon',
       'GithubIcon',
@@ -138,6 +141,7 @@ describe('colors', () => {
       LogOutIcon,
       MenuIcon,
       CloseIcon,
+      DocumentIcon,
       EyeIcon,
       EditIcon,
       CheckIcon,

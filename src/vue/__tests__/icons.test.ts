@@ -5,6 +5,7 @@ import {
   ArrowIcon,
   CheckIcon,
   CloseIcon,
+  DocumentIcon,
   EditIcon,
   EyeIcon,
   GithubIcon,
@@ -30,6 +31,7 @@ const ICONS: [name: string, Icon: Component][] = [
   ['LogOutIcon', LogOutIcon],
   ['MenuIcon', MenuIcon],
   ['CloseIcon', CloseIcon],
+  ['DocumentIcon', DocumentIcon],
   ['EyeIcon', EyeIcon],
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
@@ -58,13 +60,14 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty documented icons', async () => {
+  it('exports exactly the twenty-one documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArrowIcon',
       'CheckIcon',
       'CloseIcon',
+      'DocumentIcon',
       'EditIcon',
       'EyeIcon',
       'GithubIcon',
@@ -134,6 +137,7 @@ describe('colors', () => {
       LogOutIcon,
       MenuIcon,
       CloseIcon,
+      DocumentIcon,
       EyeIcon,
       EditIcon,
       CheckIcon,

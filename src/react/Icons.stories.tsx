@@ -4,6 +4,7 @@ import {
   ArrowIcon,
   CheckIcon,
   CloseIcon,
+  DocumentIcon,
   EditIcon,
   EyeIcon,
   GithubIcon,
@@ -44,6 +45,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['SystemSettingsIcon', SystemSettingsIcon],
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
+  ['DocumentIcon', DocumentIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
