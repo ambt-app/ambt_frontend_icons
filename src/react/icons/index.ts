@@ -1,6 +1,7 @@
 export { default as ArrowIcon } from './ArrowIcon';
 export { default as CheckIcon } from './CheckIcon';
 export { default as CloseIcon } from './CloseIcon';
+export { default as DocumentIcon } from './DocumentIcon';
 export { default as EditIcon } from './EditIcon';
 export { default as EyeIcon } from './EyeIcon';
 export { default as GithubIcon } from './GithubIcon';
