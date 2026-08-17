@@ -3,6 +3,7 @@ import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   ArrowIcon,
+  ChatServiceIcon,
   CheckIcon,
   CloseIcon,
   DocumentIcon,
@@ -45,6 +46,7 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['SystemSettingsIcon', SystemSettingsIcon],
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
+  ['ChatServiceIcon', ChatServiceIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -62,13 +64,14 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-one documented icons', async () => {
+  it('exports exactly the twenty-two documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArrowIcon',
+      'ChatServiceIcon',
       'CheckIcon',
       'CloseIcon',
       'DocumentIcon',
