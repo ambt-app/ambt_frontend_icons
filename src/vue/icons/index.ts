@@ -1,4 +1,5 @@
 export { default as ArrowIcon } from './ArrowIcon.vue';
+export { default as ChatServiceIcon } from './ChatServiceIcon.vue';
 export { default as CheckIcon } from './CheckIcon.vue';
 export { default as CloseIcon } from './CloseIcon.vue';
 export { default as DocumentIcon } from './DocumentIcon.vue';

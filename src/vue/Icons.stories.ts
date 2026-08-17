@@ -3,6 +3,7 @@ import type { Component } from 'vue';
 import { h } from 'vue';
 import {
   ArrowIcon,
+  ChatServiceIcon,
   CheckIcon,
   CloseIcon,
   DocumentIcon,
@@ -46,6 +47,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
   ['DocumentIcon', DocumentIcon],
+  ['ChatServiceIcon', ChatServiceIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

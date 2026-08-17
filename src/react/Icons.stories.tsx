@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import {
   ArrowIcon,
+  ChatServiceIcon,
   CheckIcon,
   CloseIcon,
   DocumentIcon,
@@ -46,6 +47,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
   ['DocumentIcon', DocumentIcon],
+  ['ChatServiceIcon', ChatServiceIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
