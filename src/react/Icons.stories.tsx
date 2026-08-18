@@ -21,6 +21,7 @@ import {
   PlusIcon,
   SearchIcon,
   SystemSettingsIcon,
+  TrackerServiceIcon,
   UserIcon,
   WarningIcon,
 } from './icons';
@@ -48,6 +49,7 @@ const MONOCHROME: readonly IconEntry[] = [
   ['ArrowIcon', ArrowIcon],
   ['DocumentIcon', DocumentIcon],
   ['ChatServiceIcon', ChatServiceIcon],
+  ['TrackerServiceIcon', TrackerServiceIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
