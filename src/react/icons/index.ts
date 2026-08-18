@@ -18,5 +18,6 @@ export { default as OrganizationIcon } from './OrganizationIcon';
 export { default as PlusIcon } from './PlusIcon';
 export { default as SearchIcon } from './SearchIcon';
 export { default as SystemSettingsIcon } from './SystemSettingsIcon';
+export { default as TrackerServiceIcon } from './TrackerServiceIcon';
 export { default as UserIcon } from './UserIcon';
 export { default as WarningIcon } from './WarningIcon';

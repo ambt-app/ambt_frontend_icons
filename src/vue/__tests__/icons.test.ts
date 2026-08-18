@@ -22,6 +22,7 @@ import {
   PlusIcon,
   SearchIcon,
   SystemSettingsIcon,
+  TrackerServiceIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -45,6 +46,7 @@ const ICONS: [name: string, Icon: Component][] = [
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
   ['ChatServiceIcon', ChatServiceIcon],
+  ['TrackerServiceIcon', TrackerServiceIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -62,7 +64,7 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-two documented icons', async () => {
+  it('exports exactly the twenty-three documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
@@ -86,6 +88,7 @@ describe('public API', () => {
       'PlusIcon',
       'SearchIcon',
       'SystemSettingsIcon',
+      'TrackerServiceIcon',
       'UserIcon',
       'WarningIcon',
     ]);

@@ -22,6 +22,7 @@ import {
   PlusIcon,
   SearchIcon,
   SystemSettingsIcon,
+  TrackerServiceIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -47,6 +48,7 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['SearchIcon', SearchIcon],
   ['ArrowIcon', ArrowIcon],
   ['ChatServiceIcon', ChatServiceIcon],
+  ['TrackerServiceIcon', TrackerServiceIcon],
   ['MarkIcon', MarkIcon],
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
@@ -64,7 +66,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-two documented icons', async () => {
+  it('exports exactly the twenty-three documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -90,6 +92,7 @@ describe('public API', () => {
       'PlusIcon',
       'SearchIcon',
       'SystemSettingsIcon',
+      'TrackerServiceIcon',
       'UserIcon',
       'WarningIcon',
     ]);
