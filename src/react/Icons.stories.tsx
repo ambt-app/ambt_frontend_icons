@@ -1,13 +1,16 @@
 import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import {
+  ArchiveIcon,
   ArrowIcon,
+  BoardIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
+  FilterIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
@@ -17,8 +20,10 @@ import {
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  MoreIcon,
   OrganizationIcon,
   PlusIcon,
+  RestoreIcon,
   SearchIcon,
   SystemSettingsIcon,
   TrackerServiceIcon,
@@ -50,6 +55,11 @@ const MONOCHROME: readonly IconEntry[] = [
   ['DocumentIcon', DocumentIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
+  ['ArchiveIcon', ArchiveIcon],
+  ['BoardIcon', BoardIcon],
+  ['FilterIcon', FilterIcon],
+  ['MoreIcon', MoreIcon],
+  ['RestoreIcon', RestoreIcon],
 ];
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */

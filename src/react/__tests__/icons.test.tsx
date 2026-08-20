@@ -2,13 +2,16 @@ import { render, screen } from '@testing-library/react';
 import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
+  ArchiveIcon,
   ArrowIcon,
+  BoardIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
+  FilterIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
@@ -18,8 +21,10 @@ import {
   LogOutIcon,
   MarkIcon,
   MenuIcon,
+  MoreIcon,
   OrganizationIcon,
   PlusIcon,
+  RestoreIcon,
   SearchIcon,
   SystemSettingsIcon,
   TrackerServiceIcon,
@@ -53,6 +58,11 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['GlowIcon', GlowIcon],
   ['GithubIcon', GithubIcon],
   ['GoogleIcon', GoogleIcon],
+  ['ArchiveIcon', ArchiveIcon],
+  ['BoardIcon', BoardIcon],
+  ['FilterIcon', FilterIcon],
+  ['MoreIcon', MoreIcon],
+  ['RestoreIcon', RestoreIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -66,19 +76,22 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-three documented icons', async () => {
+  it('exports exactly the twenty-eight documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
+      'ArchiveIcon',
       'ArrowIcon',
+      'BoardIcon',
       'ChatServiceIcon',
       'CheckIcon',
       'CloseIcon',
       'DocumentIcon',
       'EditIcon',
       'EyeIcon',
+      'FilterIcon',
       'GithubIcon',
       'GlowIcon',
       'GoogleIcon',
@@ -88,8 +101,10 @@ describe('public API', () => {
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
+      'MoreIcon',
       'OrganizationIcon',
       'PlusIcon',
+      'RestoreIcon',
       'SearchIcon',
       'SystemSettingsIcon',
       'TrackerServiceIcon',
