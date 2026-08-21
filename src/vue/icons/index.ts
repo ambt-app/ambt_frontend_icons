@@ -22,6 +22,7 @@ export { default as OrganizationIcon } from './OrganizationIcon.vue';
 export { default as PlusIcon } from './PlusIcon.vue';
 export { default as RestoreIcon } from './RestoreIcon.vue';
 export { default as SearchIcon } from './SearchIcon.vue';
+export { default as SettingsIcon } from './SettingsIcon.vue';
 export { default as SystemSettingsIcon } from './SystemSettingsIcon.vue';
 export { default as TrackerServiceIcon } from './TrackerServiceIcon.vue';
 export { default as UserIcon } from './UserIcon.vue';

@@ -26,6 +26,7 @@ import {
   PlusIcon,
   RestoreIcon,
   SearchIcon,
+  SettingsIcon,
   SystemSettingsIcon,
   TrackerServiceIcon,
   UserIcon,
@@ -49,6 +50,7 @@ const ICONS: [name: string, Icon: Component][] = [
   ['LinkIcon', LinkIcon],
   ['SystemSettingsIcon', SystemSettingsIcon],
   ['SearchIcon', SearchIcon],
+  ['SettingsIcon', SettingsIcon],
   ['ArrowIcon', ArrowIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
@@ -102,6 +104,7 @@ describe('public API', () => {
       'PlusIcon',
       'RestoreIcon',
       'SearchIcon',
+      'SettingsIcon',
       'SystemSettingsIcon',
       'TrackerServiceIcon',
       'UserIcon',
@@ -169,6 +172,7 @@ describe('colors', () => {
       LinkIcon,
       SystemSettingsIcon,
       SearchIcon,
+      SettingsIcon,
       ArrowIcon,
     ]) {
       const svg = mountIcon(Icon);

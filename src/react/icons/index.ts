@@ -22,6 +22,7 @@ export { default as OrganizationIcon } from './OrganizationIcon';
 export { default as PlusIcon } from './PlusIcon';
 export { default as RestoreIcon } from './RestoreIcon';
 export { default as SearchIcon } from './SearchIcon';
+export { default as SettingsIcon } from './SettingsIcon';
 export { default as SystemSettingsIcon } from './SystemSettingsIcon';
 export { default as TrackerServiceIcon } from './TrackerServiceIcon';
 export { default as UserIcon } from './UserIcon';
