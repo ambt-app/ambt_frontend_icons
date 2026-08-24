@@ -1,6 +1,8 @@
 export { default as ArchiveIcon } from './ArchiveIcon.vue';
 export { default as ArrowIcon } from './ArrowIcon.vue';
+export { default as ArrowRightIcon } from './ArrowRightIcon.vue';
 export { default as BoardIcon } from './BoardIcon.vue';
+export { default as ChatIcon } from './ChatIcon.vue';
 export { default as ChatServiceIcon } from './ChatServiceIcon.vue';
 export { default as CheckIcon } from './CheckIcon.vue';
 export { default as CloseIcon } from './CloseIcon.vue';
@@ -20,6 +22,7 @@ export { default as MenuIcon } from './MenuIcon.vue';
 export { default as MoreIcon } from './MoreIcon.vue';
 export { default as OrganizationIcon } from './OrganizationIcon.vue';
 export { default as PlusIcon } from './PlusIcon.vue';
+export { default as QrCodeIcon } from './QrCodeIcon.vue';
 export { default as RestoreIcon } from './RestoreIcon.vue';
 export { default as SearchIcon } from './SearchIcon.vue';
 export { default as SettingsIcon } from './SettingsIcon.vue';

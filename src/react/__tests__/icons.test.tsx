@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import {
   ArchiveIcon,
   ArrowIcon,
+  ArrowRightIcon,
   BoardIcon,
+  ChatIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
@@ -24,6 +26,7 @@ import {
   MoreIcon,
   OrganizationIcon,
   PlusIcon,
+  QrCodeIcon,
   RestoreIcon,
   SearchIcon,
   SettingsIcon,
@@ -46,6 +49,7 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
   ['PlusIcon', PlusIcon],
+  ['QrCodeIcon', QrCodeIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
   ['OrganizationIcon', OrganizationIcon],
@@ -54,6 +58,8 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['SearchIcon', SearchIcon],
   ['SettingsIcon', SettingsIcon],
   ['ArrowIcon', ArrowIcon],
+  ['ArrowRightIcon', ArrowRightIcon],
+  ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
   ['MarkIcon', MarkIcon],
@@ -78,7 +84,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-eight documented icons', async () => {
+  it('exports exactly the thirty-one documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -86,7 +92,9 @@ describe('public API', () => {
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArchiveIcon',
       'ArrowIcon',
+      'ArrowRightIcon',
       'BoardIcon',
+      'ChatIcon',
       'ChatServiceIcon',
       'CheckIcon',
       'CloseIcon',
@@ -106,6 +114,7 @@ describe('public API', () => {
       'MoreIcon',
       'OrganizationIcon',
       'PlusIcon',
+      'QrCodeIcon',
       'RestoreIcon',
       'SearchIcon',
       'SettingsIcon',

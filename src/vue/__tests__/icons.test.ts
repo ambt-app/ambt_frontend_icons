@@ -4,7 +4,9 @@ import type { Component } from 'vue';
 import {
   ArchiveIcon,
   ArrowIcon,
+  ArrowRightIcon,
   BoardIcon,
+  ChatIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
@@ -24,6 +26,7 @@ import {
   MoreIcon,
   OrganizationIcon,
   PlusIcon,
+  QrCodeIcon,
   RestoreIcon,
   SearchIcon,
   SettingsIcon,
@@ -44,6 +47,7 @@ const ICONS: [name: string, Icon: Component][] = [
   ['EditIcon', EditIcon],
   ['CheckIcon', CheckIcon],
   ['PlusIcon', PlusIcon],
+  ['QrCodeIcon', QrCodeIcon],
   ['WarningIcon', WarningIcon],
   ['InfoIcon', InfoIcon],
   ['OrganizationIcon', OrganizationIcon],
@@ -52,6 +56,8 @@ const ICONS: [name: string, Icon: Component][] = [
   ['SearchIcon', SearchIcon],
   ['SettingsIcon', SettingsIcon],
   ['ArrowIcon', ArrowIcon],
+  ['ArrowRightIcon', ArrowRightIcon],
+  ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
   ['MarkIcon', MarkIcon],
@@ -76,13 +82,15 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the twenty-eight documented icons', async () => {
+  it('exports exactly the thirty-one documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArchiveIcon',
       'ArrowIcon',
+      'ArrowRightIcon',
       'BoardIcon',
+      'ChatIcon',
       'ChatServiceIcon',
       'CheckIcon',
       'CloseIcon',
@@ -102,6 +110,7 @@ describe('public API', () => {
       'MoreIcon',
       'OrganizationIcon',
       'PlusIcon',
+      'QrCodeIcon',
       'RestoreIcon',
       'SearchIcon',
       'SettingsIcon',
