@@ -1,6 +1,8 @@
 export { default as ArchiveIcon } from './ArchiveIcon';
 export { default as ArrowIcon } from './ArrowIcon';
+export { default as ArrowRightIcon } from './ArrowRightIcon';
 export { default as BoardIcon } from './BoardIcon';
+export { default as ChatIcon } from './ChatIcon';
 export { default as ChatServiceIcon } from './ChatServiceIcon';
 export { default as CheckIcon } from './CheckIcon';
 export { default as CloseIcon } from './CloseIcon';
@@ -20,6 +22,7 @@ export { default as MenuIcon } from './MenuIcon';
 export { default as MoreIcon } from './MoreIcon';
 export { default as OrganizationIcon } from './OrganizationIcon';
 export { default as PlusIcon } from './PlusIcon';
+export { default as QrCodeIcon } from './QrCodeIcon';
 export { default as RestoreIcon } from './RestoreIcon';
 export { default as SearchIcon } from './SearchIcon';
 export { default as SettingsIcon } from './SettingsIcon';

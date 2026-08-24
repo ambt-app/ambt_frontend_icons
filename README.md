@@ -53,8 +53,9 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 Одинаковые имена в обоих входах: `HomeIcon`, `UserIcon`, `LogOutIcon`, `MenuIcon`,
 `CloseIcon`, `EyeIcon`, `EditIcon`, `CheckIcon`, `PlusIcon`, `WarningIcon`, `InfoIcon`,
 `OrganizationIcon`, `LinkIcon`, `SettingsIcon`, `SystemSettingsIcon`, `SearchIcon`, `ArrowIcon`,
-`DocumentIcon`, `BoardIcon`, `MoreIcon`, `FilterIcon`, `ArchiveIcon`, `RestoreIcon`,
-`ChatServiceIcon`, `TrackerServiceIcon`, `MarkIcon`, `GlowIcon`, `GithubIcon`, `GoogleIcon`.
+`ArrowRightIcon`, `DocumentIcon`, `BoardIcon`, `MoreIcon`, `FilterIcon`, `ArchiveIcon`,
+`RestoreIcon`, `ChatIcon`, `QrCodeIcon`, `ChatServiceIcon`, `TrackerServiceIcon`, `MarkIcon`,
+`GlowIcon`, `GithubIcon`, `GoogleIcon`.
 
 | Проп | Тип | Что делает |
 | --- | --- | --- |
