@@ -18,13 +18,13 @@ const svgoPlugins = [
   'prefixIds',
 ];
 
-/** Подмена заливок Figma-экспорта на currentColor для набора monochrome. */
+/** Подмена заливок экспорта макета на currentColor для набора monochrome. */
 const MONOCHROME_COLOR_MAP = {
   '#000': 'currentColor',
   '#000000': 'currentColor',
   '#fff': 'currentColor',
   '#ffffff': 'currentColor',
-  // Серый штрих из Figma Icons canvas (Icon / *).
+  // Серый штрих из макета иконок (Icon / *).
   '#9e9eb0': 'currentColor',
 };
 
@@ -37,7 +37,7 @@ const MONOCHROME_COLOR_MAP = {
 function optimizeSvg(svg, filePath, set) {
   let input = svg;
   if (set === 'monochrome') {
-    // Как прежний SVGR replaceAttrValues: точные литералы Figma-экспорта.
+    // Как прежний SVGR replaceAttrValues: точные литералы исходных SVG.
     for (const [from, to] of Object.entries(MONOCHROME_COLOR_MAP)) {
       const re = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
       input = input.replace(re, to);
