@@ -4,11 +4,14 @@ import {
   ArchiveIcon,
   ArrowIcon,
   ArrowRightIcon,
+  BellIcon,
+  BlockedIcon,
   BoardIcon,
   ChatIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
+  CommentIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -18,6 +21,8 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  LinkBlocksIcon,
+  LinkDuplicatesIcon,
   LinkIcon,
   LogOutIcon,
   MarkIcon,
@@ -31,6 +36,11 @@ import {
   SettingsIcon,
   SystemSettingsIcon,
   TrackerServiceIcon,
+  TypeBugIcon,
+  TypeEpicIcon,
+  TypeStoryIcon,
+  TypeSubtaskIcon,
+  TypeTaskIcon,
   UserIcon,
   WarningIcon,
 } from './icons';
@@ -70,6 +80,26 @@ const MONOCHROME: readonly IconEntry[] = [
   ['RestoreIcon', RestoreIcon],
 ];
 
+/**
+ * Этап Б (K-18, NF-01): типы задач, связи, комментарии и уведомления.
+ * Цвет в иконку не зашит — тип красит потребитель через currentColor.
+ */
+const STAGE_B: readonly IconEntry[] = [
+  ['TypeEpicIcon', TypeEpicIcon],
+  ['TypeStoryIcon', TypeStoryIcon],
+  ['TypeTaskIcon', TypeTaskIcon],
+  ['TypeBugIcon', TypeBugIcon],
+  ['TypeSubtaskIcon', TypeSubtaskIcon],
+  ['BellIcon', BellIcon],
+  ['BlockedIcon', BlockedIcon],
+  ['LinkBlocksIcon', LinkBlocksIcon],
+  ['LinkDuplicatesIcon', LinkDuplicatesIcon],
+  ['CommentIcon', CommentIcon],
+];
+
+/** Размеры, на которых кадр K-18 показывает иконки этапа Б. */
+const STAGE_B_SIZES = [14, 16, 20, 24] as const;
+
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
 const BRAND: readonly IconEntry[] = [
   ['MarkIcon', MarkIcon],
@@ -86,7 +116,11 @@ interface GalleryProps {
   entries?: readonly IconEntry[];
 }
 
-const Gallery = ({ size, color, entries = [...MONOCHROME, ...BRAND] }: GalleryProps) => (
+const Gallery = ({
+  size,
+  color,
+  entries = [...MONOCHROME, ...STAGE_B, ...BRAND],
+}: GalleryProps) => (
   <div
     style={{
       display: 'grid',
@@ -150,6 +184,50 @@ export const Monochrome: Story = {
 
 export const Brand: Story = {
   args: { entries: BRAND },
+};
+
+/**
+ * Иконки этапа Б на 14/16/20/24 px — для сверки с кадром K-18: штрих 1.5 на
+ * сетке 24 должен читаться и на 14 px (строки списков и бейджи типа).
+ */
+export const StageB: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: ({ color }) => (
+    <table
+      style={{
+        borderSpacing: '16px 12px',
+        color,
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        fontSize: 12,
+      }}
+    >
+      <thead>
+        <tr>
+          <th />
+          {STAGE_B_SIZES.map((px) => (
+            <th key={px} style={{ fontWeight: 400, opacity: 0.7 }}>
+              {px}px
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {STAGE_B.map(([name, Icon]) => (
+          <tr key={name}>
+            <td style={{ opacity: 0.7, textAlign: 'right' }}>{name}</td>
+            {STAGE_B_SIZES.map((px) => (
+              <td key={px} style={{ textAlign: 'center' }}>
+                <Icon width={px} height={px} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ),
 };
 
 /**
