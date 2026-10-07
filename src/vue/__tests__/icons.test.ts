@@ -5,11 +5,14 @@ import {
   ArchiveIcon,
   ArrowIcon,
   ArrowRightIcon,
+  BellIcon,
+  BlockedIcon,
   BoardIcon,
   ChatIcon,
   ChatServiceIcon,
   CheckIcon,
   CloseIcon,
+  CommentIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -19,6 +22,8 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  LinkBlocksIcon,
+  LinkDuplicatesIcon,
   LinkIcon,
   LogOutIcon,
   MarkIcon,
@@ -32,6 +37,11 @@ import {
   SettingsIcon,
   SystemSettingsIcon,
   TrackerServiceIcon,
+  TypeBugIcon,
+  TypeEpicIcon,
+  TypeStoryIcon,
+  TypeSubtaskIcon,
+  TypeTaskIcon,
   UserIcon,
   WarningIcon,
 } from '../index';
@@ -69,6 +79,16 @@ const ICONS: [name: string, Icon: Component][] = [
   ['FilterIcon', FilterIcon],
   ['MoreIcon', MoreIcon],
   ['RestoreIcon', RestoreIcon],
+  ['TypeEpicIcon', TypeEpicIcon],
+  ['TypeStoryIcon', TypeStoryIcon],
+  ['TypeTaskIcon', TypeTaskIcon],
+  ['TypeBugIcon', TypeBugIcon],
+  ['TypeSubtaskIcon', TypeSubtaskIcon],
+  ['BellIcon', BellIcon],
+  ['BlockedIcon', BlockedIcon],
+  ['LinkBlocksIcon', LinkBlocksIcon],
+  ['LinkDuplicatesIcon', LinkDuplicatesIcon],
+  ['CommentIcon', CommentIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -82,18 +102,21 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the thirty-one documented icons', async () => {
+  it('exports exactly the forty-two documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArchiveIcon',
       'ArrowIcon',
       'ArrowRightIcon',
+      'BellIcon',
+      'BlockedIcon',
       'BoardIcon',
       'ChatIcon',
       'ChatServiceIcon',
       'CheckIcon',
       'CloseIcon',
+      'CommentIcon',
       'DocumentIcon',
       'EditIcon',
       'EyeIcon',
@@ -103,6 +126,8 @@ describe('public API', () => {
       'GoogleIcon',
       'HomeIcon',
       'InfoIcon',
+      'LinkBlocksIcon',
+      'LinkDuplicatesIcon',
       'LinkIcon',
       'LogOutIcon',
       'MarkIcon',
@@ -116,6 +141,11 @@ describe('public API', () => {
       'SettingsIcon',
       'SystemSettingsIcon',
       'TrackerServiceIcon',
+      'TypeBugIcon',
+      'TypeEpicIcon',
+      'TypeStoryIcon',
+      'TypeSubtaskIcon',
+      'TypeTaskIcon',
       'UserIcon',
       'WarningIcon',
     ]);
@@ -183,6 +213,16 @@ describe('colors', () => {
       SearchIcon,
       SettingsIcon,
       ArrowIcon,
+      TypeEpicIcon,
+      TypeStoryIcon,
+      TypeTaskIcon,
+      TypeBugIcon,
+      TypeSubtaskIcon,
+      BellIcon,
+      BlockedIcon,
+      LinkBlocksIcon,
+      LinkDuplicatesIcon,
+      CommentIcon,
     ]) {
       const svg = mountIcon(Icon);
 

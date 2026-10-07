@@ -57,6 +57,12 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 `RestoreIcon`, `ChatIcon`, `QrCodeIcon`, `ChatServiceIcon`, `TrackerServiceIcon`, `MarkIcon`,
 `GlowIcon`, `GithubIcon`, `GoogleIcon`.
 
+Этап Б (кадры K-18 и NF-01 проекта Claude Design): типы задач `TypeEpicIcon`,
+`TypeStoryIcon`, `TypeTaskIcon`, `TypeBugIcon`, `TypeSubtaskIcon`; связи и
+блокировка `LinkBlocksIcon`, `LinkDuplicatesIcon`, `BlockedIcon`; `CommentIcon` и
+`BellIcon`. Цвет типа в иконку не зашит: его задаёт потребитель через `color`
+(иконка красится `currentColor`).
+
 | Проп | Тип | Что делает |
 | --- | --- | --- |
 | `title` | `string` | доступное имя: `<title>` внутри `<svg>` + `role="img"` |
@@ -86,7 +92,7 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 
 ```text
 src/
-  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, chat-service, tracker-service, document)
+  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, document, type-*, link-*, bell, comment)
   assets/brand/         исходные .svg с фирменными цветами (mark, glow, github, google)
   react/icons/          СГЕНЕРИРОВАНО: *.tsx + index.ts, руками не править
   react/index.ts        публичный API `@ambt-app/icons/react`
