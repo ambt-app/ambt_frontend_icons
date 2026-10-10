@@ -63,6 +63,10 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 `BellIcon`. Цвет типа в иконку не зашит: его задаёт потребитель через `color`
 (иконка красится `currentColor`).
 
+Токены доступа (кадр K-37 и `kit/ic-tok` проекта Claude Design): `CopyIcon` для
+«Копировать» и `KeyIcon` для «Выпустить токен» и пустой карточки токенов. В кнопках —
+14–16 px, в пустом состоянии — 20 px, цвет — `currentColor`.
+
 | Проп | Тип | Что делает |
 | --- | --- | --- |
 | `title` | `string` | доступное имя: `<title>` внутри `<svg>` + `role="img"` |
@@ -92,7 +96,7 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 
 ```text
 src/
-  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, document, type-*, link-*, bell, comment)
+  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, document, type-*, link-*, bell, comment, copy, key)
   assets/brand/         исходные .svg с фирменными цветами (mark, glow, github, google)
   react/icons/          СГЕНЕРИРОВАНО: *.tsx + index.ts, руками не править
   react/index.ts        публичный API `@ambt-app/icons/react`

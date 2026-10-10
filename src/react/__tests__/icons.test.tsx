@@ -13,6 +13,7 @@ import {
   CheckIcon,
   CloseIcon,
   CommentIcon,
+  CopyIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -22,6 +23,7 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  KeyIcon,
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
@@ -91,6 +93,8 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['LinkBlocksIcon', LinkBlocksIcon],
   ['LinkDuplicatesIcon', LinkDuplicatesIcon],
   ['CommentIcon', CommentIcon],
+  ['CopyIcon', CopyIcon],
+  ['KeyIcon', KeyIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -104,7 +108,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the forty-two documented icons', async () => {
+  it('exports exactly the forty-four documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -121,6 +125,7 @@ describe('public API', () => {
       'CheckIcon',
       'CloseIcon',
       'CommentIcon',
+      'CopyIcon',
       'DocumentIcon',
       'EditIcon',
       'EyeIcon',
@@ -130,6 +135,7 @@ describe('public API', () => {
       'GoogleIcon',
       'HomeIcon',
       'InfoIcon',
+      'KeyIcon',
       'LinkBlocksIcon',
       'LinkDuplicatesIcon',
       'LinkIcon',
@@ -227,6 +233,8 @@ describe('colors', () => {
       LinkBlocksIcon,
       LinkDuplicatesIcon,
       CommentIcon,
+      CopyIcon,
+      KeyIcon,
     ]) {
       const svg = renderIcon(<Icon />);
 

@@ -12,6 +12,7 @@ import {
   CheckIcon,
   CloseIcon,
   CommentIcon,
+  CopyIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -21,6 +22,7 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  KeyIcon,
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
@@ -97,8 +99,17 @@ const STAGE_B: readonly IconEntry[] = [
   ['CommentIcon', CommentIcon],
 ];
 
-/** Размеры, на которых кадр K-18 показывает иконки этапа Б. */
-const STAGE_B_SIZES = [14, 16, 20, 24] as const;
+/**
+ * Токены доступа (K-37): «Копировать» и «Выпустить токен», пустая карточка
+ * токенов в профиле. В кнопках 14–16 px, в пустом состоянии 20; цвет — currentColor.
+ */
+const TOKENS: readonly IconEntry[] = [
+  ['CopyIcon', CopyIcon],
+  ['KeyIcon', KeyIcon],
+];
+
+/** Размеры, на которых кадры K-18 и K-37 показывают иконки этапа Б и токенов. */
+const SMALL_SIZES = [14, 16, 20, 24] as const;
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
 const BRAND: readonly IconEntry[] = [
@@ -119,7 +130,7 @@ interface GalleryProps {
 const Gallery = ({
   size,
   color,
-  entries = [...MONOCHROME, ...STAGE_B, ...BRAND],
+  entries = [...MONOCHROME, ...STAGE_B, ...TOKENS, ...BRAND],
 }: GalleryProps) => (
   <div
     style={{
@@ -186,6 +197,46 @@ export const Brand: Story = {
   args: { entries: BRAND },
 };
 
+interface SizeTableProps {
+  entries: readonly IconEntry[];
+  color: string;
+}
+
+/** Строка на иконку, столбец на размер: штрих 1.5 на сетке 24 сверяется на малых размерах. */
+const SizeTable = ({ entries, color }: SizeTableProps) => (
+  <table
+    style={{
+      borderSpacing: '16px 12px',
+      color,
+      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+      fontSize: 12,
+    }}
+  >
+    <thead>
+      <tr>
+        <th />
+        {SMALL_SIZES.map((px) => (
+          <th key={px} style={{ fontWeight: 400, opacity: 0.7 }}>
+            {px}px
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {entries.map(([name, Icon]) => (
+        <tr key={name}>
+          <td style={{ opacity: 0.7, textAlign: 'right' }}>{name}</td>
+          {SMALL_SIZES.map((px) => (
+            <td key={px} style={{ textAlign: 'center' }}>
+              <Icon width={px} height={px} />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
 /**
  * Иконки этапа Б на 14/16/20/24 px — для сверки с кадром K-18: штрих 1.5 на
  * сетке 24 должен читаться и на 14 px (строки списков и бейджи типа).
@@ -195,39 +246,16 @@ export const StageB: Story = {
     size: { table: { disable: true } },
     entries: { table: { disable: true } },
   },
-  render: ({ color }) => (
-    <table
-      style={{
-        borderSpacing: '16px 12px',
-        color,
-        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-        fontSize: 12,
-      }}
-    >
-      <thead>
-        <tr>
-          <th />
-          {STAGE_B_SIZES.map((px) => (
-            <th key={px} style={{ fontWeight: 400, opacity: 0.7 }}>
-              {px}px
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {STAGE_B.map(([name, Icon]) => (
-          <tr key={name}>
-            <td style={{ opacity: 0.7, textAlign: 'right' }}>{name}</td>
-            {STAGE_B_SIZES.map((px) => (
-              <td key={px} style={{ textAlign: 'center' }}>
-                <Icon width={px} height={px} />
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  ),
+  render: ({ color }) => <SizeTable entries={STAGE_B} color={color} />,
+};
+
+/** Иконки токенов на 14/16/20/24 px — для сверки с кадром K-37. */
+export const Tokens: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: ({ color }) => <SizeTable entries={TOKENS} color={color} />,
 };
 
 /**

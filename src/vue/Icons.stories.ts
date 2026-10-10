@@ -13,6 +13,7 @@ import {
   CheckIcon,
   CloseIcon,
   CommentIcon,
+  CopyIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -22,6 +23,7 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  KeyIcon,
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
@@ -97,8 +99,17 @@ const STAGE_B: readonly IconEntry[] = [
   ['CommentIcon', CommentIcon],
 ];
 
-/** Размеры, на которых кадр K-18 показывает иконки этапа Б. */
-const STAGE_B_SIZES = [14, 16, 20, 24] as const;
+/**
+ * Токены доступа (K-37): «Копировать» и «Выпустить токен», пустая карточка
+ * токенов в профиле. В кнопках 14–16 px, в пустом состоянии 20; цвет — currentColor.
+ */
+const TOKENS: readonly IconEntry[] = [
+  ['CopyIcon', CopyIcon],
+  ['KeyIcon', KeyIcon],
+];
+
+/** Размеры, на которых кадры K-18 и K-37 показывают иконки этапа Б и токенов. */
+const SMALL_SIZES = [14, 16, 20, 24] as const;
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
 const BRAND: readonly IconEntry[] = [
@@ -115,7 +126,7 @@ interface GalleryArgs {
 }
 
 const Gallery = (args: GalleryArgs) => {
-  const entries = args.entries ?? [...MONOCHROME, ...STAGE_B, ...BRAND];
+  const entries = args.entries ?? [...MONOCHROME, ...STAGE_B, ...TOKENS, ...BRAND];
   return h(
     'div',
     {
@@ -197,6 +208,43 @@ export const Brand: Story = {
   args: { entries: BRAND },
 };
 
+/** Строка на иконку, столбец на размер: штрих 1.5 на сетке 24 сверяется на малых размерах. */
+const sizeTable = (entries: readonly IconEntry[], color: string) =>
+  h(
+    'table',
+    {
+      style: {
+        borderSpacing: '16px 12px',
+        color,
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        fontSize: '12px',
+      },
+    },
+    [
+      h('thead', [
+        h('tr', [
+          h('th'),
+          ...SMALL_SIZES.map((px) =>
+            h('th', { key: px, style: { fontWeight: 400, opacity: 0.7 } }, `${px}px`),
+          ),
+        ]),
+      ]),
+      h(
+        'tbody',
+        entries.map(([name, Icon]) =>
+          h('tr', { key: name }, [
+            h('td', { style: { opacity: 0.7, textAlign: 'right' } }, name),
+            ...SMALL_SIZES.map((px) =>
+              h('td', { key: px, style: { textAlign: 'center' } }, [
+                h(Icon, { width: px, height: px }),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    ],
+  );
+
 /**
  * Иконки этапа Б на 14/16/20/24 px — для сверки с кадром K-18: штрих 1.5 на
  * сетке 24 должен читаться и на 14 px (строки списков и бейджи типа).
@@ -207,41 +255,18 @@ export const StageB: Story = {
     entries: { table: { disable: true } },
   },
   render: (args) => ({
-    setup: () => () =>
-      h(
-        'table',
-        {
-          style: {
-            borderSpacing: '16px 12px',
-            color: args.color,
-            fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-            fontSize: '12px',
-          },
-        },
-        [
-          h('thead', [
-            h('tr', [
-              h('th'),
-              ...STAGE_B_SIZES.map((px) =>
-                h('th', { key: px, style: { fontWeight: 400, opacity: 0.7 } }, `${px}px`),
-              ),
-            ]),
-          ]),
-          h(
-            'tbody',
-            STAGE_B.map(([name, Icon]) =>
-              h('tr', { key: name }, [
-                h('td', { style: { opacity: 0.7, textAlign: 'right' } }, name),
-                ...STAGE_B_SIZES.map((px) =>
-                  h('td', { key: px, style: { textAlign: 'center' } }, [
-                    h(Icon, { width: px, height: px }),
-                  ]),
-                ),
-              ]),
-            ),
-          ),
-        ],
-      ),
+    setup: () => () => sizeTable(STAGE_B, args.color),
+  }),
+};
+
+/** Иконки токенов на 14/16/20/24 px — для сверки с кадром K-37. */
+export const Tokens: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: (args) => ({
+    setup: () => () => sizeTable(TOKENS, args.color),
   }),
 };
 
