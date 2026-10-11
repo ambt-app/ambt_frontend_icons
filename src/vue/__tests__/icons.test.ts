@@ -13,6 +13,7 @@ import {
   CheckIcon,
   CloseIcon,
   CommentIcon,
+  CopyIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
@@ -22,6 +23,7 @@ import {
   GoogleIcon,
   HomeIcon,
   InfoIcon,
+  KeyIcon,
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
@@ -89,6 +91,8 @@ const ICONS: [name: string, Icon: Component][] = [
   ['LinkBlocksIcon', LinkBlocksIcon],
   ['LinkDuplicatesIcon', LinkDuplicatesIcon],
   ['CommentIcon', CommentIcon],
+  ['CopyIcon', CopyIcon],
+  ['KeyIcon', KeyIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -102,7 +106,7 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the forty-two documented icons', async () => {
+  it('exports exactly the forty-four documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
@@ -117,6 +121,7 @@ describe('public API', () => {
       'CheckIcon',
       'CloseIcon',
       'CommentIcon',
+      'CopyIcon',
       'DocumentIcon',
       'EditIcon',
       'EyeIcon',
@@ -126,6 +131,7 @@ describe('public API', () => {
       'GoogleIcon',
       'HomeIcon',
       'InfoIcon',
+      'KeyIcon',
       'LinkBlocksIcon',
       'LinkDuplicatesIcon',
       'LinkIcon',
@@ -223,6 +229,8 @@ describe('colors', () => {
       LinkBlocksIcon,
       LinkDuplicatesIcon,
       CommentIcon,
+      CopyIcon,
+      KeyIcon,
     ]) {
       const svg = mountIcon(Icon);
 
