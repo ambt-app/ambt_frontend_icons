@@ -5,40 +5,68 @@ import {
   ArchiveIcon,
   ArrowIcon,
   ArrowRightIcon,
+  AttachIcon,
   BellIcon,
   BlockedIcon,
   BoardIcon,
+  BoldIcon,
+  BulletListIcon,
   ChatIcon,
   ChatServiceIcon,
   CheckIcon,
+  ChecklistIcon,
   CloseIcon,
+  CodeBlockIcon,
+  CodeIcon,
   CommentIcon,
   CopyIcon,
+  DividerIcon,
   DocumentIcon,
   EditIcon,
   EyeIcon,
+  FileArchiveIcon,
+  FileDocIcon,
+  FileImageIcon,
+  FileOtherIcon,
+  FilePdfIcon,
+  FileSheetIcon,
   FilterIcon,
   GithubIcon,
   GlowIcon,
   GoogleIcon,
+  HistoryIcon,
   HomeIcon,
+  ImageIcon,
   InfoIcon,
+  ItalicIcon,
+  KeyboardIcon,
   KeyIcon,
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
+  LockIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   MoreIcon,
+  OrderedListIcon,
   OrganizationIcon,
+  PageIcon,
   PlusIcon,
   QrCodeIcon,
+  QuoteIcon,
   RestoreIcon,
   SearchIcon,
   SettingsIcon,
+  SpaceIcon,
+  StarFilledIcon,
+  StarIcon,
+  StrikeIcon,
   SystemSettingsIcon,
+  TableIcon,
+  TemplateIcon,
   TrackerServiceIcon,
+  TrashIcon,
   TypeBugIcon,
   TypeEpicIcon,
   TypeStoryIcon,
@@ -46,6 +74,7 @@ import {
   TypeTaskIcon,
   UserIcon,
   WarningIcon,
+  WikiIcon,
 } from './icons';
 
 type IconEntry = readonly [name: string, Icon: Component];
@@ -108,7 +137,45 @@ const TOKENS: readonly IconEntry[] = [
   ['KeyIcon', KeyIcon],
 ];
 
-/** Размеры, на которых кадры K-18 и K-37 показывают иконки этапа Б и токенов. */
+/**
+ * Вики (K-28): продукт, пространство, страница, избранное, история, корзина,
+ * вложение, шаблон, блокировка, шесть типов файлов и кнопки панели редактора —
+ * в порядке кадра. В интерфейсе 14–20 px; звезду «в избранном» потребитель
+ * красит в --accent через color.
+ */
+const WIKI: readonly IconEntry[] = [
+  ['WikiIcon', WikiIcon],
+  ['SpaceIcon', SpaceIcon],
+  ['PageIcon', PageIcon],
+  ['StarIcon', StarIcon],
+  ['StarFilledIcon', StarFilledIcon],
+  ['HistoryIcon', HistoryIcon],
+  ['TrashIcon', TrashIcon],
+  ['AttachIcon', AttachIcon],
+  ['TemplateIcon', TemplateIcon],
+  ['LockIcon', LockIcon],
+  ['FilePdfIcon', FilePdfIcon],
+  ['FileImageIcon', FileImageIcon],
+  ['FileDocIcon', FileDocIcon],
+  ['FileSheetIcon', FileSheetIcon],
+  ['FileArchiveIcon', FileArchiveIcon],
+  ['FileOtherIcon', FileOtherIcon],
+  ['BoldIcon', BoldIcon],
+  ['ItalicIcon', ItalicIcon],
+  ['StrikeIcon', StrikeIcon],
+  ['CodeIcon', CodeIcon],
+  ['BulletListIcon', BulletListIcon],
+  ['OrderedListIcon', OrderedListIcon],
+  ['ChecklistIcon', ChecklistIcon],
+  ['QuoteIcon', QuoteIcon],
+  ['CodeBlockIcon', CodeBlockIcon],
+  ['TableIcon', TableIcon],
+  ['ImageIcon', ImageIcon],
+  ['DividerIcon', DividerIcon],
+  ['KeyboardIcon', KeyboardIcon],
+];
+
+/** Размеры, на которых кадры K-18, K-37 и K-28 показывают иконки этапа Б, токенов и вики. */
 const SMALL_SIZES = [14, 16, 20, 24] as const;
 
 /** Брендовые: фирменные цвета и градиенты, `color` на них не влияет. */
@@ -126,7 +193,7 @@ interface GalleryArgs {
 }
 
 const Gallery = (args: GalleryArgs) => {
-  const entries = args.entries ?? [...MONOCHROME, ...STAGE_B, ...TOKENS, ...BRAND];
+  const entries = args.entries ?? [...MONOCHROME, ...STAGE_B, ...TOKENS, ...WIKI, ...BRAND];
   return h(
     'div',
     {
@@ -267,6 +334,17 @@ export const Tokens: Story = {
   },
   render: (args) => ({
     setup: () => () => sizeTable(TOKENS, args.color),
+  }),
+};
+
+/** Иконки вики на 14/16/20/24 px — для сверки с кадром K-28. */
+export const Wiki: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: (args) => ({
+    setup: () => () => sizeTable(WIKI, args.color),
   }),
 };
 
