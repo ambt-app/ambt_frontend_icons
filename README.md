@@ -67,6 +67,20 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 «Копировать» и `KeyIcon` для «Выпустить токен» и пустой карточки токенов. В кнопках —
 14–16 px, в пустом состоянии — 20 px, цвет — `currentColor`.
 
+Вики (кадр K-28 и `kit/ic-wiki` проекта Claude Design), в интерфейсе 14–20 px:
+
+- продукт и навигация — `WikiIcon`, `SpaceIcon`, `PageIcon`, `StarIcon`,
+  `StarFilledIcon`, `HistoryIcon`, `TrashIcon`, `AttachIcon`, `TemplateIcon`, `LockIcon`;
+- типы файлов — `FilePdfIcon`, `FileImageIcon`, `FileDocIcon`, `FileSheetIcon`,
+  `FileArchiveIcon`, `FileOtherIcon`;
+- панель редактора — `BoldIcon`, `ItalicIcon`, `StrikeIcon`, `CodeIcon`,
+  `BulletListIcon`, `OrderedListIcon`, `ChecklistIcon`, `QuoteIcon`, `CodeBlockIcon`,
+  `TableIcon`, `ImageIcon`, `DividerIcon`, `KeyboardIcon`.
+
+Имена кнопок редактора — по узлам TipTap (`bulletList`, `orderedList`, `codeBlock`), в макете
+файлы `ul`, `ol`, `codeblock`, `star-fill`. Звезду «в избранном» (`StarFilledIcon`) потребитель
+красит в `--accent` через `color`.
+
 | Проп | Тип | Что делает |
 | --- | --- | --- |
 | `title` | `string` | доступное имя: `<title>` внутри `<svg>` + `role="img"` |
@@ -96,7 +110,7 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 
 ```text
 src/
-  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, document, type-*, link-*, bell, comment, copy, key)
+  assets/monochrome/    исходные .svg, цвет → currentColor (home, user, …, document, type-*, link-*, bell, comment, copy, key, вики)
   assets/brand/         исходные .svg с фирменными цветами (mark, glow, github, google)
   react/icons/          СГЕНЕРИРОВАНО: *.tsx + index.ts, руками не править
   react/index.ts        публичный API `@ambt-app/icons/react`
