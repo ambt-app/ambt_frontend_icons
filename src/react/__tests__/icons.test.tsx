@@ -20,6 +20,7 @@ import {
   CodeIcon,
   CommentIcon,
   CopyIcon,
+  DeletedIcon,
   DividerIcon,
   DocumentIcon,
   EditIcon,
@@ -44,14 +45,17 @@ import {
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
+  LinkInIcon,
   LockIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   MoreIcon,
+  OpenFullIcon,
   OrderedListIcon,
   OrganizationIcon,
   PageIcon,
+  PencilIcon,
   PlusIcon,
   QrCodeIcon,
   QuoteIcon,
@@ -153,6 +157,10 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['ImageIcon', ImageIcon],
   ['DividerIcon', DividerIcon],
   ['KeyboardIcon', KeyboardIcon],
+  ['DeletedIcon', DeletedIcon],
+  ['OpenFullIcon', OpenFullIcon],
+  ['LinkInIcon', LinkInIcon],
+  ['PencilIcon', PencilIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -166,7 +174,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-three documented icons', async () => {
+  it('exports exactly the seventy-seven documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -190,6 +198,7 @@ describe('public API', () => {
       'CodeIcon',
       'CommentIcon',
       'CopyIcon',
+      'DeletedIcon',
       'DividerIcon',
       'DocumentIcon',
       'EditIcon',
@@ -214,14 +223,17 @@ describe('public API', () => {
       'LinkBlocksIcon',
       'LinkDuplicatesIcon',
       'LinkIcon',
+      'LinkInIcon',
       'LockIcon',
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
       'MoreIcon',
+      'OpenFullIcon',
       'OrderedListIcon',
       'OrganizationIcon',
       'PageIcon',
+      'PencilIcon',
       'PlusIcon',
       'QrCodeIcon',
       'QuoteIcon',
@@ -351,6 +363,10 @@ describe('colors', () => {
       ImageIcon,
       DividerIcon,
       KeyboardIcon,
+      DeletedIcon,
+      OpenFullIcon,
+      LinkInIcon,
+      PencilIcon,
     ]) {
       const svg = renderIcon(<Icon />);
 

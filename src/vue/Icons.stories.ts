@@ -20,6 +20,7 @@ import {
   CodeIcon,
   CommentIcon,
   CopyIcon,
+  DeletedIcon,
   DividerIcon,
   DocumentIcon,
   EditIcon,
@@ -44,14 +45,17 @@ import {
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
+  LinkInIcon,
   LockIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   MoreIcon,
+  OpenFullIcon,
   OrderedListIcon,
   OrganizationIcon,
   PageIcon,
+  PencilIcon,
   PlusIcon,
   QrCodeIcon,
   QuoteIcon,
@@ -175,6 +179,20 @@ const WIKI: readonly IconEntry[] = [
   ['KeyboardIcon', KeyboardIcon],
 ];
 
+/**
+ * Шторки сущностей и упоминания (K-47, AMBT-171): «удалено» в чипах и панели
+ * состояния, «открыть на полном экране», «входящие ссылки» — заголовок
+ * «Ссылаются на страницу», карандаш «Изменить». Замок — `LockIcon` вики,
+ * «открыть на доске» — `BoardIcon`. В чипах и кнопках 13–16 px, в панели
+ * состояния — 24.
+ */
+const ENTITY: readonly IconEntry[] = [
+  ['DeletedIcon', DeletedIcon],
+  ['OpenFullIcon', OpenFullIcon],
+  ['LinkInIcon', LinkInIcon],
+  ['PencilIcon', PencilIcon],
+];
+
 /** Размеры, на которых кадры K-18, K-37 и K-28 показывают иконки этапа Б, токенов и вики. */
 const SMALL_SIZES = [14, 16, 20, 24] as const;
 
@@ -193,7 +211,14 @@ interface GalleryArgs {
 }
 
 const Gallery = (args: GalleryArgs) => {
-  const entries = args.entries ?? [...MONOCHROME, ...STAGE_B, ...TOKENS, ...WIKI, ...BRAND];
+  const entries = args.entries ?? [
+    ...MONOCHROME,
+    ...STAGE_B,
+    ...TOKENS,
+    ...WIKI,
+    ...ENTITY,
+    ...BRAND,
+  ];
   return h(
     'div',
     {
@@ -345,6 +370,17 @@ export const Wiki: Story = {
   },
   render: (args) => ({
     setup: () => () => sizeTable(WIKI, args.color),
+  }),
+};
+
+/** Иконки шторок сущностей на 14/16/20/24 px — для сверки с кадром K-47. */
+export const Entity: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: (args) => ({
+    setup: () => () => sizeTable(ENTITY, args.color),
   }),
 };
 

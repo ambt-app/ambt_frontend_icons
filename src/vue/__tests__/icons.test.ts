@@ -20,6 +20,7 @@ import {
   CodeIcon,
   CommentIcon,
   CopyIcon,
+  DeletedIcon,
   DividerIcon,
   DocumentIcon,
   EditIcon,
@@ -44,14 +45,17 @@ import {
   LinkBlocksIcon,
   LinkDuplicatesIcon,
   LinkIcon,
+  LinkInIcon,
   LockIcon,
   LogOutIcon,
   MarkIcon,
   MenuIcon,
   MoreIcon,
+  OpenFullIcon,
   OrderedListIcon,
   OrganizationIcon,
   PageIcon,
+  PencilIcon,
   PlusIcon,
   QrCodeIcon,
   QuoteIcon,
@@ -151,6 +155,10 @@ const ICONS: [name: string, Icon: Component][] = [
   ['ImageIcon', ImageIcon],
   ['DividerIcon', DividerIcon],
   ['KeyboardIcon', KeyboardIcon],
+  ['DeletedIcon', DeletedIcon],
+  ['OpenFullIcon', OpenFullIcon],
+  ['LinkInIcon', LinkInIcon],
+  ['PencilIcon', PencilIcon],
 ];
 
 /** Без title у иконки нет доступной роли, поэтому достаём <svg> из контейнера. */
@@ -164,7 +172,7 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-three documented icons', async () => {
+  it('exports exactly the seventy-seven documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
@@ -186,6 +194,7 @@ describe('public API', () => {
       'CodeIcon',
       'CommentIcon',
       'CopyIcon',
+      'DeletedIcon',
       'DividerIcon',
       'DocumentIcon',
       'EditIcon',
@@ -210,14 +219,17 @@ describe('public API', () => {
       'LinkBlocksIcon',
       'LinkDuplicatesIcon',
       'LinkIcon',
+      'LinkInIcon',
       'LockIcon',
       'LogOutIcon',
       'MarkIcon',
       'MenuIcon',
       'MoreIcon',
+      'OpenFullIcon',
       'OrderedListIcon',
       'OrganizationIcon',
       'PageIcon',
+      'PencilIcon',
       'PlusIcon',
       'QrCodeIcon',
       'QuoteIcon',
@@ -347,6 +359,10 @@ describe('colors', () => {
       ImageIcon,
       DividerIcon,
       KeyboardIcon,
+      DeletedIcon,
+      OpenFullIcon,
+      LinkInIcon,
+      PencilIcon,
     ]) {
       const svg = mountIcon(Icon);
 
