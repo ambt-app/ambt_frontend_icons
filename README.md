@@ -77,6 +77,12 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
   `BulletListIcon`, `OrderedListIcon`, `ChecklistIcon`, `QuoteIcon`, `CodeBlockIcon`,
   `TableIcon`, `ImageIcon`, `DividerIcon`, `KeyboardIcon`.
 
+Шторки сущностей и упоминания (кадр K-47 и `kit/ic-ent` проекта Claude Design, AMBT-171), в чипах и
+кнопках 13–16 px, в панели состояния шторки — 24 px: `DeletedIcon` — «удалено», `OpenFullIcon` —
+«открыть на полном экране», `LinkInIcon` — входящие ссылки («Ссылаются на страницу»),
+`PencilIcon` — «Изменить». Замок «нет доступа» — `LockIcon` вики, «открыть на доске» —
+`BoardIcon`: рисунок кадра совпадает с ним, вторая доска в наборе не нужна.
+
 Имена кнопок редактора — по узлам TipTap (`bulletList`, `orderedList`, `codeBlock`), в макете
 файлы `ul`, `ol`, `codeblock`, `star-fill`. Звезду «в избранном» (`StarFilledIcon`) потребитель
 красит в `--accent` через `color`.
