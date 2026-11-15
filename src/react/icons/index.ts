@@ -1,6 +1,8 @@
 export { default as ArchiveIcon } from './ArchiveIcon';
+export { default as ArrowDownIcon } from './ArrowDownIcon';
 export { default as ArrowIcon } from './ArrowIcon';
 export { default as ArrowRightIcon } from './ArrowRightIcon';
+export { default as ArrowUpIcon } from './ArrowUpIcon';
 export { default as AttachIcon } from './AttachIcon';
 export { default as BellIcon } from './BellIcon';
 export { default as BlockedIcon } from './BlockedIcon';

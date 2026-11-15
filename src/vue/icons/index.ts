@@ -1,6 +1,8 @@
 export { default as ArchiveIcon } from './ArchiveIcon.vue';
+export { default as ArrowDownIcon } from './ArrowDownIcon.vue';
 export { default as ArrowIcon } from './ArrowIcon.vue';
 export { default as ArrowRightIcon } from './ArrowRightIcon.vue';
+export { default as ArrowUpIcon } from './ArrowUpIcon.vue';
 export { default as AttachIcon } from './AttachIcon.vue';
 export { default as BellIcon } from './BellIcon.vue';
 export { default as BlockedIcon } from './BlockedIcon.vue';

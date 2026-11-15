@@ -2,8 +2,10 @@ import type { ComponentType, SVGProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import {
   ArchiveIcon,
+  ArrowDownIcon,
   ArrowIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   AttachIcon,
   BellIcon,
   BlockedIcon,
@@ -193,6 +195,15 @@ const ENTITY: readonly IconEntry[] = [
   ['PencilIcon', PencilIcon],
 ];
 
+/**
+ * Порядок сортировки (K-51, AMBT-238): стрелки ↑ «по возрастанию» и ↓ «по
+ * убыванию» в сортируемом заголовке таблицы кита. В заголовке — 12 px.
+ */
+const SORT: readonly IconEntry[] = [
+  ['ArrowUpIcon', ArrowUpIcon],
+  ['ArrowDownIcon', ArrowDownIcon],
+];
+
 /** Размеры, на которых кадры K-18, K-37 и K-28 показывают иконки этапа Б, токенов и вики. */
 const SMALL_SIZES = [14, 16, 20, 24] as const;
 
@@ -215,7 +226,7 @@ interface GalleryProps {
 const Gallery = ({
   size,
   color,
-  entries = [...MONOCHROME, ...STAGE_B, ...TOKENS, ...WIKI, ...ENTITY, ...BRAND],
+  entries = [...MONOCHROME, ...STAGE_B, ...TOKENS, ...WIKI, ...ENTITY, ...SORT, ...BRAND],
 }: GalleryProps) => (
   <div
     style={{
@@ -359,6 +370,15 @@ export const Entity: Story = {
     entries: { table: { disable: true } },
   },
   render: ({ color }) => <SizeTable entries={ENTITY} color={color} />,
+};
+
+/** Стрелки порядка сортировки на 14/16/20/24 px — для сверки с кадром K-51 (в заголовке — 12). */
+export const Sort: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: ({ color }) => <SizeTable entries={SORT} color={color} />,
 };
 
 /**
