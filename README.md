@@ -83,6 +83,10 @@ Peers: `react` и `vue` — оба optional (`peerDependenciesMeta`). Своег
 `PencilIcon` — «Изменить». Замок «нет доступа» — `LockIcon` вики, «открыть на доске» —
 `BoardIcon`: рисунок кадра совпадает с ним, вторая доска в наборе не нужна.
 
+Порядок сортировки (кадр K-51, AMBT-238): `ArrowUpIcon` — «по возрастанию», `ArrowDownIcon` —
+«по убыванию» в сортируемом заголовке таблицы кита, 12 px, цвет — `currentColor`. `ArrowIcon` —
+шеврон раскрытия, для порядка не годится.
+
 Имена кнопок редактора — по узлам TipTap (`bulletList`, `orderedList`, `codeBlock`), в макете
 файлы `ul`, `ol`, `codeblock`, `star-fill`. Звезду «в избранном» (`StarFilledIcon`) потребитель
 красит в `--accent` через `color`.

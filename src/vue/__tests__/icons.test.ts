@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type { Component } from 'vue';
 import {
   ArchiveIcon,
+  ArrowDownIcon,
   ArrowIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   AttachIcon,
   BellIcon,
   BlockedIcon,
@@ -102,6 +104,8 @@ const ICONS: [name: string, Icon: Component][] = [
   ['SettingsIcon', SettingsIcon],
   ['ArrowIcon', ArrowIcon],
   ['ArrowRightIcon', ArrowRightIcon],
+  ['ArrowUpIcon', ArrowUpIcon],
+  ['ArrowDownIcon', ArrowDownIcon],
   ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
@@ -172,13 +176,15 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-seven documented icons', async () => {
+  it('exports exactly the seventy-nine documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArchiveIcon',
+      'ArrowDownIcon',
       'ArrowIcon',
       'ArrowRightIcon',
+      'ArrowUpIcon',
       'AttachIcon',
       'BellIcon',
       'BlockedIcon',
@@ -318,6 +324,8 @@ describe('colors', () => {
       SearchIcon,
       SettingsIcon,
       ArrowIcon,
+      ArrowUpIcon,
+      ArrowDownIcon,
       TypeEpicIcon,
       TypeStoryIcon,
       TypeTaskIcon,

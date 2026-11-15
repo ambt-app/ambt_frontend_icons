@@ -3,8 +3,10 @@ import type { Component } from 'vue';
 import { h } from 'vue';
 import {
   ArchiveIcon,
+  ArrowDownIcon,
   ArrowIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   AttachIcon,
   BellIcon,
   BlockedIcon,
@@ -193,6 +195,15 @@ const ENTITY: readonly IconEntry[] = [
   ['PencilIcon', PencilIcon],
 ];
 
+/**
+ * Порядок сортировки (K-51, AMBT-238): стрелки ↑ «по возрастанию» и ↓ «по
+ * убыванию» в сортируемом заголовке таблицы кита. В заголовке — 12 px.
+ */
+const SORT: readonly IconEntry[] = [
+  ['ArrowUpIcon', ArrowUpIcon],
+  ['ArrowDownIcon', ArrowDownIcon],
+];
+
 /** Размеры, на которых кадры K-18, K-37 и K-28 показывают иконки этапа Б, токенов и вики. */
 const SMALL_SIZES = [14, 16, 20, 24] as const;
 
@@ -217,6 +228,7 @@ const Gallery = (args: GalleryArgs) => {
     ...TOKENS,
     ...WIKI,
     ...ENTITY,
+    ...SORT,
     ...BRAND,
   ];
   return h(
@@ -381,6 +393,17 @@ export const Entity: Story = {
   },
   render: (args) => ({
     setup: () => () => sizeTable(ENTITY, args.color),
+  }),
+};
+
+/** Стрелки порядка сортировки на 14/16/20/24 px — для сверки с кадром K-51 (в заголовке — 12). */
+export const Sort: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: (args) => ({
+    setup: () => () => sizeTable(SORT, args.color),
   }),
 };
 

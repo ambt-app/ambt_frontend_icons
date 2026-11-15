@@ -3,8 +3,10 @@ import type { ComponentType, ReactElement, SVGProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   ArchiveIcon,
+  ArrowDownIcon,
   ArrowIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   AttachIcon,
   BellIcon,
   BlockedIcon,
@@ -104,6 +106,8 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['SettingsIcon', SettingsIcon],
   ['ArrowIcon', ArrowIcon],
   ['ArrowRightIcon', ArrowRightIcon],
+  ['ArrowUpIcon', ArrowUpIcon],
+  ['ArrowDownIcon', ArrowDownIcon],
   ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
@@ -174,15 +178,17 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-seven documented icons', async () => {
+  it('exports exactly the seventy-nine documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
       'ArchiveIcon',
+      'ArrowDownIcon',
       'ArrowIcon',
       'ArrowRightIcon',
+      'ArrowUpIcon',
       'AttachIcon',
       'BellIcon',
       'BlockedIcon',
@@ -322,6 +328,8 @@ describe('colors', () => {
       SearchIcon,
       SettingsIcon,
       ArrowIcon,
+      ArrowUpIcon,
+      ArrowDownIcon,
       TypeEpicIcon,
       TypeStoryIcon,
       TypeTaskIcon,
