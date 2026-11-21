@@ -59,6 +59,11 @@ import {
   PageIcon,
   PencilIcon,
   PlusIcon,
+  PriorityHighestIcon,
+  PriorityHighIcon,
+  PriorityLowestIcon,
+  PriorityLowIcon,
+  PriorityMediumIcon,
   QrCodeIcon,
   QuoteIcon,
   RestoreIcon,
@@ -108,6 +113,11 @@ const ICONS: [name: string, Icon: IconComponent][] = [
   ['ArrowRightIcon', ArrowRightIcon],
   ['ArrowUpIcon', ArrowUpIcon],
   ['ArrowDownIcon', ArrowDownIcon],
+  ['PriorityHighestIcon', PriorityHighestIcon],
+  ['PriorityHighIcon', PriorityHighIcon],
+  ['PriorityMediumIcon', PriorityMediumIcon],
+  ['PriorityLowIcon', PriorityLowIcon],
+  ['PriorityLowestIcon', PriorityLowestIcon],
   ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
@@ -178,7 +188,7 @@ const renderIcon = (ui: ReactElement): SVGSVGElement => {
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-nine documented icons', async () => {
+  it('exports exactly the eighty-four documented icons', async () => {
     // Динамический импорт вместо `import * as`: нужен весь список экспортов,
     // чтобы случайно добавленный публичный символ было видно в диффе теста.
     const publicApi = await import('../index');
@@ -241,6 +251,11 @@ describe('public API', () => {
       'PageIcon',
       'PencilIcon',
       'PlusIcon',
+      'PriorityHighIcon',
+      'PriorityHighestIcon',
+      'PriorityLowIcon',
+      'PriorityLowestIcon',
+      'PriorityMediumIcon',
       'QrCodeIcon',
       'QuoteIcon',
       'RestoreIcon',
@@ -330,6 +345,11 @@ describe('colors', () => {
       ArrowIcon,
       ArrowUpIcon,
       ArrowDownIcon,
+      PriorityHighestIcon,
+      PriorityHighIcon,
+      PriorityMediumIcon,
+      PriorityLowIcon,
+      PriorityLowestIcon,
       TypeEpicIcon,
       TypeStoryIcon,
       TypeTaskIcon,

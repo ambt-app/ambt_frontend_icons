@@ -58,6 +58,11 @@ import {
   PageIcon,
   PencilIcon,
   PlusIcon,
+  PriorityHighestIcon,
+  PriorityHighIcon,
+  PriorityLowestIcon,
+  PriorityLowIcon,
+  PriorityMediumIcon,
   QrCodeIcon,
   QuoteIcon,
   RestoreIcon,
@@ -204,6 +209,19 @@ const SORT: readonly IconEntry[] = [
   ['ArrowDownIcon', ArrowDownIcon],
 ];
 
+/**
+ * Уровни приоритета (K-54, ADR-077, AMBT-254): от «Наивысшего» до «Наименьшего».
+ * Обводка 2 — по кадру, толще остального набора: значок стоит на 12 и 16 px.
+ * Цвет уровня (--err / --warn / --sub) задаёт кит через `color`.
+ */
+const PRIORITY: readonly IconEntry[] = [
+  ['PriorityHighestIcon', PriorityHighestIcon],
+  ['PriorityHighIcon', PriorityHighIcon],
+  ['PriorityMediumIcon', PriorityMediumIcon],
+  ['PriorityLowIcon', PriorityLowIcon],
+  ['PriorityLowestIcon', PriorityLowestIcon],
+];
+
 /** Размеры, на которых кадры K-18, K-37 и K-28 показывают иконки этапа Б, токенов и вики. */
 const SMALL_SIZES = [14, 16, 20, 24] as const;
 
@@ -226,7 +244,16 @@ interface GalleryProps {
 const Gallery = ({
   size,
   color,
-  entries = [...MONOCHROME, ...STAGE_B, ...TOKENS, ...WIKI, ...ENTITY, ...SORT, ...BRAND],
+  entries = [
+    ...MONOCHROME,
+    ...STAGE_B,
+    ...TOKENS,
+    ...WIKI,
+    ...ENTITY,
+    ...SORT,
+    ...PRIORITY,
+    ...BRAND,
+  ],
 }: GalleryProps) => (
   <div
     style={{
@@ -379,6 +406,15 @@ export const Sort: Story = {
     entries: { table: { disable: true } },
   },
   render: ({ color }) => <SizeTable entries={SORT} color={color} />,
+};
+
+/** Уровни приоритета на 14/16/20/24 px — для сверки с кадром K-54 (на карточке — 16, в подписи — 12). */
+export const Priority: Story = {
+  argTypes: {
+    size: { table: { disable: true } },
+    entries: { table: { disable: true } },
+  },
+  render: ({ color }) => <SizeTable entries={PRIORITY} color={color} />,
 };
 
 /**

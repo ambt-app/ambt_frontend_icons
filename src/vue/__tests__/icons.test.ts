@@ -59,6 +59,11 @@ import {
   PageIcon,
   PencilIcon,
   PlusIcon,
+  PriorityHighestIcon,
+  PriorityHighIcon,
+  PriorityLowestIcon,
+  PriorityLowIcon,
+  PriorityMediumIcon,
   QrCodeIcon,
   QuoteIcon,
   RestoreIcon,
@@ -106,6 +111,11 @@ const ICONS: [name: string, Icon: Component][] = [
   ['ArrowRightIcon', ArrowRightIcon],
   ['ArrowUpIcon', ArrowUpIcon],
   ['ArrowDownIcon', ArrowDownIcon],
+  ['PriorityHighestIcon', PriorityHighestIcon],
+  ['PriorityHighIcon', PriorityHighIcon],
+  ['PriorityMediumIcon', PriorityMediumIcon],
+  ['PriorityLowIcon', PriorityLowIcon],
+  ['PriorityLowestIcon', PriorityLowestIcon],
   ['ChatIcon', ChatIcon],
   ['ChatServiceIcon', ChatServiceIcon],
   ['TrackerServiceIcon', TrackerServiceIcon],
@@ -176,7 +186,7 @@ const mountIcon = (Icon: Component, props: Record<string, unknown> = {}): SVGSVG
 };
 
 describe('public API', () => {
-  it('exports exactly the seventy-nine documented icons', async () => {
+  it('exports exactly the eighty-four documented icons', async () => {
     const publicApi = await import('../index');
 
     expect(Object.keys(publicApi).sort()).toEqual([
@@ -237,6 +247,11 @@ describe('public API', () => {
       'PageIcon',
       'PencilIcon',
       'PlusIcon',
+      'PriorityHighIcon',
+      'PriorityHighestIcon',
+      'PriorityLowIcon',
+      'PriorityLowestIcon',
+      'PriorityMediumIcon',
       'QrCodeIcon',
       'QuoteIcon',
       'RestoreIcon',
@@ -326,6 +341,11 @@ describe('colors', () => {
       ArrowIcon,
       ArrowUpIcon,
       ArrowDownIcon,
+      PriorityHighestIcon,
+      PriorityHighIcon,
+      PriorityMediumIcon,
+      PriorityLowIcon,
+      PriorityLowestIcon,
       TypeEpicIcon,
       TypeStoryIcon,
       TypeTaskIcon,
