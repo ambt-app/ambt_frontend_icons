@@ -63,6 +63,7 @@ export { default as PriorityLowIcon } from './PriorityLowIcon.vue';
 export { default as PriorityMediumIcon } from './PriorityMediumIcon.vue';
 export { default as QrCodeIcon } from './QrCodeIcon.vue';
 export { default as QuoteIcon } from './QuoteIcon.vue';
+export { default as ReactionAddIcon } from './ReactionAddIcon.vue';
 export { default as RestoreIcon } from './RestoreIcon.vue';
 export { default as SearchIcon } from './SearchIcon.vue';
 export { default as SettingsIcon } from './SettingsIcon.vue';

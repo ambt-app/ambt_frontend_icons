@@ -63,6 +63,7 @@ export { default as PriorityLowIcon } from './PriorityLowIcon';
 export { default as PriorityMediumIcon } from './PriorityMediumIcon';
 export { default as QrCodeIcon } from './QrCodeIcon';
 export { default as QuoteIcon } from './QuoteIcon';
+export { default as ReactionAddIcon } from './ReactionAddIcon';
 export { default as RestoreIcon } from './RestoreIcon';
 export { default as SearchIcon } from './SearchIcon';
 export { default as SettingsIcon } from './SettingsIcon';
