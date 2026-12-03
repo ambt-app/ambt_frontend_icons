@@ -67,6 +67,7 @@ import {
   PriorityMediumIcon,
   QrCodeIcon,
   QuoteIcon,
+  ReactionAddIcon,
   RestoreIcon,
   SearchIcon,
   SettingsIcon,
@@ -139,6 +140,7 @@ const STAGE_B: readonly IconEntry[] = [
   ['LinkBlocksIcon', LinkBlocksIcon],
   ['LinkDuplicatesIcon', LinkDuplicatesIcon],
   ['CommentIcon', CommentIcon],
+  ['ReactionAddIcon', ReactionAddIcon],
 ];
 
 /**
