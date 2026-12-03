@@ -30,6 +30,7 @@ export { default as FileOtherIcon } from './FileOtherIcon.vue';
 export { default as FilePdfIcon } from './FilePdfIcon.vue';
 export { default as FileSheetIcon } from './FileSheetIcon.vue';
 export { default as FilterIcon } from './FilterIcon.vue';
+export { default as FlagIcon } from './FlagIcon.vue';
 export { default as GithubIcon } from './GithubIcon.vue';
 export { default as GlowIcon } from './GlowIcon.vue';
 export { default as GoogleIcon } from './GoogleIcon.vue';

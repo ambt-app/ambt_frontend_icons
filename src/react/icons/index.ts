@@ -30,6 +30,7 @@ export { default as FileOtherIcon } from './FileOtherIcon';
 export { default as FilePdfIcon } from './FilePdfIcon';
 export { default as FileSheetIcon } from './FileSheetIcon';
 export { default as FilterIcon } from './FilterIcon';
+export { default as FlagIcon } from './FlagIcon';
 export { default as GithubIcon } from './GithubIcon';
 export { default as GlowIcon } from './GlowIcon';
 export { default as GoogleIcon } from './GoogleIcon';
