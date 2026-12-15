@@ -67,6 +67,7 @@ export { default as ReactionAddIcon } from './ReactionAddIcon';
 export { default as RestoreIcon } from './RestoreIcon';
 export { default as SearchIcon } from './SearchIcon';
 export { default as SettingsIcon } from './SettingsIcon';
+export { default as SidebarIcon } from './SidebarIcon';
 export { default as SpaceIcon } from './SpaceIcon';
 export { default as StarFilledIcon } from './StarFilledIcon';
 export { default as StarIcon } from './StarIcon';
