@@ -70,6 +70,7 @@ import {
   RestoreIcon,
   SearchIcon,
   SettingsIcon,
+  SidebarIcon,
   SpaceIcon,
   StarFilledIcon,
   StarIcon,
@@ -141,6 +142,7 @@ const STAGE_B: readonly IconEntry[] = [
   ['LinkDuplicatesIcon', LinkDuplicatesIcon],
   ['CommentIcon', CommentIcon],
   ['ReactionAddIcon', ReactionAddIcon],
+  ['SidebarIcon', SidebarIcon],
 ];
 
 /**

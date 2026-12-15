@@ -67,6 +67,7 @@ export { default as ReactionAddIcon } from './ReactionAddIcon.vue';
 export { default as RestoreIcon } from './RestoreIcon.vue';
 export { default as SearchIcon } from './SearchIcon.vue';
 export { default as SettingsIcon } from './SettingsIcon.vue';
+export { default as SidebarIcon } from './SidebarIcon.vue';
 export { default as SpaceIcon } from './SpaceIcon.vue';
 export { default as StarFilledIcon } from './StarFilledIcon.vue';
 export { default as StarIcon } from './StarIcon.vue';
