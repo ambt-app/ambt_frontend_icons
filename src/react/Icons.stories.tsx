@@ -8,6 +8,7 @@ import {
   ArrowUpIcon,
   AttachIcon,
   BellIcon,
+  BellOffIcon,
   BlockedIcon,
   BoardIcon,
   BoldIcon,
@@ -58,6 +59,7 @@ import {
   OrganizationIcon,
   PageIcon,
   PencilIcon,
+  PinIcon,
   PlusIcon,
   PriorityHighestIcon,
   PriorityHighIcon,
@@ -143,6 +145,8 @@ const STAGE_B: readonly IconEntry[] = [
   ['CommentIcon', CommentIcon],
   ['ReactionAddIcon', ReactionAddIcon],
   ['SidebarIcon', SidebarIcon],
+  ['PinIcon', PinIcon],
+  ['BellOffIcon', BellOffIcon],
 ];
 
 /**
